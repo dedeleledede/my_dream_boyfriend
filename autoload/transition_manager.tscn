@@ -5,7 +5,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jso0p"]
 
 [sub_resource type="Animation" id="Animation_3rvjv"]
-length = 0.001
+length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -16,7 +16,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.05490196, 0.023529412, 0.10980392, 1)]
+"values": [Color(0.05490196, 0.023529412, 0.10980392, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_j2xnc"]
@@ -130,7 +130,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1569479896]
-self_modulate = Color(0.05490196, 0.023529412, 0.10980392, 1)
+self_modulate = Color(0.05490196, 0.023529412, 0.10980392, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
