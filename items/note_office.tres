@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ufwsopco35vc"]
+
+[ext_resource type="Texture2D" uid="uid://bldb4phrq7igj" path="res://items/note_icon.png" id="1_yx2ub"]
+[ext_resource type="Script" uid="uid://ccmxaag5tt7mg" path="res://inventory/item.gd" id="2_2cbox"]
+[ext_resource type="Texture2D" uid="uid://ca0aav7fdnh0" path="res://items/note_mc_inspect.png" id="2_2fmg6"]
+
+[resource]
+script = ExtResource("2_2cbox")
+id = "note_1"
+name = "Sticky Note"
+description = "A note you found in the office. Samantha is a very familiar name..."
+icon = ExtResource("1_yx2ub")
+inspection_image = ExtResource("2_2fmg6")
+inspection_text = "Samantha, you need to remember how to take the train by yourself. You can't be a burden forever. 
+
+To go home:
+Knock on the door three times.
+Sit down on the top seats.
+Wait.
+Go outside.
+"
+metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

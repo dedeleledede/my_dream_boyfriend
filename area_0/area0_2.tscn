@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cp4xp52q5u0x3" path="res://area_0/area_0_2.gd" id="1_1awg3"]
 [ext_resource type="Texture2D" uid="uid://bqe5qy62ydfvk" path="res://area_0/area0_tileset.png" id="1_pecb1"]
 [ext_resource type="Texture2D" uid="uid://b8y13a6p6ggkb" path="res://area_0/area0_furniture.png" id="2_w5tow"]
+[ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="3_kl5hp"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="3_m4x2o"]
 [ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="4_w5tow"]
 [ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="6_q52qh"]
@@ -20,6 +21,7 @@ texture_region_size = Vector2i(128, 128)
 0:6/0 = 0
 0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 2:5/0 = 0
+2:5/0/custom_data_0 = "wood"
 2:6/0 = 0
 2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 3:6/0 = 0
@@ -51,6 +53,8 @@ texture_region_size = Vector2i(128, 128)
 [sub_resource type="TileSet" id="TileSet_ssana"]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "footstep_sound"
+custom_data_layer_0/type = 4
 sources/0 = SubResource("TileSetAtlasSource_v8jqk")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w5tow"]
@@ -230,8 +234,8 @@ tracks/2/path = NodePath("Player")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1, 1.2, 2, 2.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1, 1.2, 2, 2.7, 3.0666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "values": [{
 "args": ["walk_left"],
 "method": &"play_anim"
@@ -246,6 +250,9 @@ tracks/2/keys = {
 "method": &"play_anim"
 }, {
 "args": ["walk_left"],
+"method": &"play_anim"
+}, {
+"args": ["idle_left"],
 "method": &"play_anim"
 }]
 }
@@ -312,9 +319,12 @@ _data = {
 [node name="Area02" type="Node2D" unique_id=1611793265]
 script = ExtResource("1_1awg3")
 
-[node name="Tileset" type="TileMapLayer" parent="." unique_id=1322282536]
+[node name="Node2D" type="Node2D" parent="." unique_id=1067677055]
+
+[node name="Tileset" type="TileMapLayer" parent="Node2D" unique_id=1322282536]
 tile_map_data = PackedByteArray("AAD+//z/AAAEAAQAAAD+//3/AAABAAQAAAD+//7/AAABAAQAAAD+////AAABAAQAAAD+/wAAAAABAAQAAAD+/wEAAAABAAQAAAD///z/AAAFAAQAAAD///3/AAAFAAUAAAD///7/AAAFAAYAAAD/////AAACAAUAAAD//wAAAAACAAUAAAD//wEAAAACAAUAAAAAAPz/AAAFAAQAAAAAAP3/AAAFAAUAAAAAAP7/AAAFAAYAAAAAAP//AAACAAUAAAAAAAAAAAACAAUAAAAAAAEAAAACAAUAAAABAPz/AAAFAAQAAAABAP3/AAAFAAUAAAABAP7/AAAFAAYAAAABAP//AAACAAUAAAABAAEAAAACAAUAAAACAPz/AAAFAAQAAAACAP3/AAAFAAUAAAACAP7/AAAFAAYAAAACAP//AAACAAUAAAACAAAAAAACAAUAAAACAAEAAAACAAUAAAAEAPz/AAAFAAQAAAAEAP3/AAAFAAUAAAAEAP7/AAAFAAYAAAAEAP//AAACAAUAAAAEAAAAAAACAAUAAAAEAAEAAAACAAUAAAAFAPz/AAAFAAQAAAAFAP3/AAAFAAUAAAAFAP7/AAAFAAYAAAAFAP//AAACAAUAAAAFAAAAAAACAAUAAAAFAAEAAAACAAUAAAAGAPz/AAAGAAQAAAAGAP3/AAADAAYAAAAGAP7/AAADAAYAAAAGAP//AAADAAYAAAAGAAAAAAADAAYAAAAGAAEAAAAHAAYAAAADAP//AAACAAUAAAADAAAAAAACAAUAAAADAAEAAAACAAUAAAADAPz/AAAFAAQAAAADAP3/AAAFAAUAAAADAP7/AAAFAAYAAAD+/wIAAAAGAAYAAAD+/wMAAAAGAAcAAAD+/wQAAAAAAAYAAAD//wIAAAACAAUAAAD//wMAAAACAAUAAAD//wQAAAABAAYAAAAAAAIAAAACAAUAAAAAAAMAAAACAAUAAAAAAAQAAAABAAYAAAABAAIAAAACAAUAAAABAAMAAAACAAUAAAABAAQAAAABAAYAAAACAAIAAAACAAUAAAACAAMAAAACAAUAAAACAAQAAAABAAYAAAADAAIAAAACAAUAAAADAAMAAAACAAUAAAAEAAIAAAACAAUAAAAEAAMAAAACAAUAAAAEAAQAAAABAAYAAAAFAAIAAAACAAUAAAAFAAMAAAACAAUAAAAFAAQAAAABAAYAAAAGAAIAAAAHAAcAAAAGAAMAAAADAAYAAAAGAAQAAAADAAcAAAADAAQAAAABAAYAAAABAAAAAAACAAUAAAA=")
 tile_set = SubResource("TileSet_ssana")
+script = ExtResource("3_kl5hp")
 
 [node name="Furniture bottom" type="TileMapLayer" parent="." unique_id=909350581]
 tile_map_data = PackedByteArray("AAAWAPv/AAADAA0AAAAAAAAAAAAFAAQAAAD///7/AAAFAAoAAAD/////AAAFAAsAAAD//wAAAAAFAAwAAAD//wEAAAAFAA0AAAAAAP7/AAAGAAoAAAAAAP//AAAFAAMAAAAAAAEAAAAFAAUAAAABAP7/AAAHAAoAAAABAP//AAAGAAMAAAABAAAAAAAGAAQAAAABAAEAAAAGAAUAAAACAP7/AAAIAAoAAAACAP//AAAHAAMAAAADAP7/AAAJAAoAAAADAP//AAAIAAMAAAAEAPz/AAAKAAgAAAAEAP3/AAAKAAkAAAAEAP7/AAAKAAoAAAAEAP//AAAJAAMAAAAFAPz/AAALAAgAAAAFAP3/AAALAAkAAAAFAP7/AAALAAoAAAAFAP//AAALAAsAAAACAP3/AAAIAAkAAAADAP3/AAAJAAkAAAD///z/AAAFAAgAAAD///3/AAAFAAkAAAAAAPz/AAAGAAgAAAAAAP3/AAAGAAkAAAABAPz/AAAHAAgAAAABAP3/AAAHAAkAAAAAAAIAAAAFAAYAAAAAAAMAAAAFAAcAAAABAAIAAAAGAAYAAAABAAMAAAAGAAcAAAACAAAAAAAHAAQAAAACAAEAAAAHAAUAAAACAAIAAAAHAAYAAAACAAMAAAAHAAcAAAADAAAAAAAIAAQAAAADAAEAAAAIAAUAAAADAAIAAAAIAAYAAAADAAMAAAAIAAcAAAAEAAAAAAAJAAQAAAAEAAEAAAAJAAUAAAAEAAIAAAAJAAYAAAAEAAMAAAAJAAcAAAA=")

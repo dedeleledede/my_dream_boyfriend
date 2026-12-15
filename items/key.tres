@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cxfpwojn57ky1"]
+
+[ext_resource type="Texture2D" uid="uid://bysbfakn4ypve" path="res://items/key_icon.png" id="1_646gu"]
+[ext_resource type="Script" uid="uid://ccmxaag5tt7mg" path="res://inventory/item.gd" id="2_d1xeg"]
+
+[resource]
+script = ExtResource("2_d1xeg")
+can_inspect = false
+id = "key"
+name = "Key"
+description = "There's a number tag that says 201."
+icon = ExtResource("1_646gu")
+metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

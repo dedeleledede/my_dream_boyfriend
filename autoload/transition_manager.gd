@@ -28,6 +28,7 @@ func finish_transition_scene() -> void:
 #just animations, no pause
 func fade_out() -> void:
 	animation_player.play("fade_to_black_slow")
+	await animation_player.animation_finished
 
 func fade_in() -> void:
 	animation_player.play("fade_from_black_slow")

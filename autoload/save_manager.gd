@@ -4,12 +4,8 @@ extends Node
 signal game_saved
 signal game_loaded
 
-
-const SAVE_PATH := "user://save.json"
-
-
 var data: Dictionary = {}
-
+var has_pending_position := false
 
 func _ready() -> void:
 	reset_data()
@@ -98,12 +94,25 @@ func get_player_position() -> Vector2:
 		float(position_data.get("y", 0.0))
 	)
 
+func slot_exists(slot:int) -> bool:
+	var save_path := "user://save_" + str(slot) + ".json"
+	if FileAccess.file_exists(save_path):
+		return true
+	return false
 
-func save_game() -> bool:
+func save_game(slot: int) -> bool:
+	var save_path := "user://save_" + str(slot) + ".json"
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player == null:
+		push_error("SaveManager: player not found, save cancelled.")
+		return false
+
+	store_player_state(get_tree().current_scene.scene_file_path, player.global_position)
 	data["inventory"] = Inventory.items.duplicate(true)
+	data.merge(Game.get_save_data(), true)
 
 	var file := FileAccess.open(
-		SAVE_PATH,
+		save_path,
 		FileAccess.WRITE
 	)
 
@@ -122,12 +131,13 @@ func save_game() -> bool:
 	return true
 
 
-func load_game() -> bool:
-	if not FileAccess.file_exists(SAVE_PATH):
+func load_game(slot: int) -> bool:
+	var save_path := "user://save_" + str(slot) + ".json"
+	if not FileAccess.file_exists(save_path):
 		return false
 
 	var file := FileAccess.open(
-		SAVE_PATH,
+		save_path,
 		FileAccess.READ
 	)
 
@@ -146,44 +156,41 @@ func load_game() -> bool:
 	data = parsed
 
 	_restore_missing_defaults()
+	Game.load_save_data(data)
 
 	Inventory.items = get_inventory()
 	Inventory.inventory_changed.emit()
-
+	has_pending_position = true
+	
 	game_loaded.emit()
 
 	return true
 
 
 func _restore_missing_defaults() -> void:
-	if not data.has("current_scene"):
-		data["current_scene"] = ""
-
-	if not data.has("player_position"):
-		data["player_position"] = {
-			"x": 0.0,
-			"y": 0.0
-		}
-
-	if not data.has("inventory"):
-		data["inventory"] = {}
-
-	if not data.has("unlocked_doors"):
-		data["unlocked_doors"] = {}
-
-	if not data.has("collected_pickups"):
-		data["collected_pickups"] = {}
-
-	if not data.has("flags"):
-		data["flags"] = {}
-
-
-func new_game() -> void:
+	var loaded := data
 	reset_data()
+	data.merge(loaded, true) 
 
-	Inventory.clear()
 
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.remove_absolute(
-			ProjectSettings.globalize_path(SAVE_PATH)
-		)
+func get_slot_lovemeter(slot: int) -> int:
+	var save_path := "user://save_" + str(slot) + ".json"
+	if not FileAccess.file_exists(save_path):
+		return 0
+
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(save_path))
+	if not parsed is Dictionary:
+		return 0
+
+	return int(parsed.get("flags", {}).get("lovemeterstage", 0))
+
+#
+#func new_game() -> void:
+	#reset_data()
+#
+	#Inventory.clear()
+#
+	#if FileAccess.file_exists(SAVE_PATH):
+		#DirAccess.remove_absolute(
+			#ProjectSettings.globalize_path(SAVE_PATH)
+		#)

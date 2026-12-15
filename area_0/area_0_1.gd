@@ -13,21 +13,31 @@ var boyfriend_dialogues := {
 	#3: ["boyfriend_home3a", "boyfriend_home3b", "boyfriend_home3b"],
 }
 
-var boyfriend_talk_index := 0
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Game.interacted.connect(_on_interacted)
 	await update_cutscenes()
 	
 func update_cutscenes():
-	if not Game.flags.get("home_event1_1"):
-		Game.set_state(Game.State.CUTSCENE)
-		await cutscene_home_event1_1()
+	match Game.flags.get("home_stage"):
 		
-	if not Game.flags.get("home_event1_2") and Game.flags.get("home_event1_1"):
-		Game.set_state(Game.State.CUTSCENE)
-		await cutscene_home_event1_2()
+		1:
+			print("stage1")
+			if not Game.flags.get("home_event1_1"):
+				Game.set_state(Game.State.CUTSCENE)
+				await cutscene_home_event1_1()
+				
+			if not Game.flags.get("home_event1_2") and Game.flags.get("home_event1_1"):
+				Game.set_state(Game.State.CUTSCENE)
+				await cutscene_home_event1_2()
+		2:
+			print("stage2")
+		3:
+			print("stage3")
+		4: #ending dream and nightmare
+			print("end13")
+		5: #ending lucid
+			print("end2")
 		
 
 func cutscene_home_event1_1():
@@ -61,7 +71,7 @@ func cutscene_home_event1_2():
 	cutscene_player.pause()
 	await Dialogic.timeline_ended
 	
-	TransitionManager.fade_in()
+	#TransitionManager.fade_in()
 	
 	Dialogic.start("home_event1d")
 	await Dialogic.timeline_ended
@@ -88,22 +98,30 @@ func _on_interacted(id: String) -> void:
 	
 	match id:
 		"boyfriend_talked":
-			if not Game.flags.get("home_event1_1") or boyfriend.exhausted_dialogue:
+			if not Game.flags.get("home_event1_1"):
 				return
 			
 			var stage: int = Game.flags.get("home_stage", 1)
 			var lines: Array = boyfriend_dialogues.get(stage, [])
+			var index: int = Game.flags["boyfriend_talk_index"]
+			var limit := mini(lines.size(), boyfriend.max_interactions)
 			
 			if lines.is_empty():
 				return
 			
-			if boyfriend.max_interactions == boyfriend_talk_index:
+			if index >= limit:
+				return
+
+			Game.flags["boyfriend_talk_index"] = index + 1
+
+			if index + 1 >= limit:
 				Game.flags["bf_dialogue_available"] = false
-				
-			var i := mini(boyfriend_talk_index, lines.size() - 1)
-			boyfriend_talk_index += 1
-			
-			_run_dialogue(lines[i])
+
+			_run_dialogue(lines[index])
 		"balcony_try":
 			_run_dialogue("interactwith_balcony")
+		"book_inspect":
+			_run_dialogue("interactwith_book")
+		"bookshelf_inspect":
+			_run_dialogue("interactwith_bookshelf")
 			

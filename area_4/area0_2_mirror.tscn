@@ -1,0 +1,156 @@
+[gd_scene format=4 uid="uid://bwimaa7ntlvtp"]
+
+[ext_resource type="Texture2D" uid="uid://bqe5qy62ydfvk" path="res://area_0/area0_tileset.png" id="1_yvm7c"]
+[ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_agt4u"]
+[ext_resource type="Texture2D" uid="uid://b8y13a6p6ggkb" path="res://area_0/area0_furniture.png" id="3_0a45m"]
+[ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="4_ly4uh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8jqk"]
+resource_name = "tile0"
+texture = ExtResource("1_yvm7c")
+texture_region_size = Vector2i(128, 128)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:5/0 = 0
+2:5/0/custom_data_0 = "wood"
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:7/0 = 0
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+5:5/0 = 0
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -64, 64, -64, 64, -32, 32, -32, 32, 64, 0, 64)
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -64, -64, -64, -64, -32, -32, -32, -32, 64, 0, 64)
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 64, 64, 64, 64, 32, 32, 32, 32, -64, 0, -64)
+7:7/0 = 0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 64, -64, 64, -64, 32, -32, 32, -32, -64, 0, -64)
+
+[sub_resource type="TileSet" id="TileSet_ssana"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "footstep_sound"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_v8jqk")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w5tow"]
+resource_name = "furniture0"
+texture = ExtResource("3_0a45m")
+texture_region_size = Vector2i(128, 128)
+5:9/0 = 0
+5:8/0 = 0
+6:9/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+8:10/0 = 0
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+9:10/0 = 0
+9:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+9:11/0 = 0
+9:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, -32, 32, 0, -64, 0)
+8:11/0 = 0
+8:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 0, -64, 0)
+7:11/0 = 0
+7:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 0, 64, 0, 32, 30, 32, 64, -64, 64)
+7:12/0 = 0
+7:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 32, -64, 32, 64, -64, 64)
+7:10/0 = 0
+7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+6:10/0 = 0
+5:10/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+5:12/0 = 0
+5:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+6:12/0 = 0
+6:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+11:10/0 = 0
+11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+10:9/0 = 0
+10:10/0 = 0
+10:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+10:11/0 = 0
+10:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, -32, -64, -32)
+11:11/0 = 0
+11:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, -32, -64, -32)
+11:9/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+5:5/0 = 0
+5:6/0 = 0
+5:7/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+6:5/0 = 0
+6:6/0 = 0
+6:7/0 = 0
+7:3/0 = 0
+7:4/0 = 0
+7:5/0 = 0
+7:6/0 = 0
+7:7/0 = 0
+8:3/0 = 0
+8:4/0 = 0
+8:5/0 = 0
+8:6/0 = 0
+8:7/0 = 0
+9:3/0 = 0
+9:4/0 = 0
+9:5/0 = 0
+9:6/0 = 0
+9:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_m4x2o"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_w5tow")
+
+[node name="Area02" type="Node2D" unique_id=1611793265]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1067677055]
+
+[node name="Tileset" type="TileMapLayer" parent="Node2D" unique_id=1322282536]
+tile_map_data = PackedByteArray("AAD+//z/AAAEAAQAAAD+//3/AAABAAQAAAD+//7/AAABAAQAAAD+////AAABAAQAAAD+/wAAAAABAAQAAAD+/wEAAAABAAQAAAD///z/AAAFAAQAAAD///3/AAAFAAUAAAD///7/AAAFAAYAAAD/////AAACAAUAAAD//wAAAAACAAUAAAD//wEAAAACAAUAAAAAAPz/AAAFAAQAAAAAAP3/AAAFAAUAAAAAAP7/AAAFAAYAAAAAAP//AAACAAUAAAAAAAAAAAACAAUAAAAAAAEAAAACAAUAAAABAPz/AAAFAAQAAAABAP3/AAAFAAUAAAABAP7/AAAFAAYAAAABAP//AAACAAUAAAABAAEAAAACAAUAAAACAPz/AAAFAAQAAAACAP3/AAAFAAUAAAACAP7/AAAFAAYAAAACAP//AAACAAUAAAACAAAAAAACAAUAAAACAAEAAAACAAUAAAAEAPz/AAAFAAQAAAAEAP3/AAAFAAUAAAAEAP7/AAAFAAYAAAAEAP//AAACAAUAAAAEAAAAAAACAAUAAAAEAAEAAAACAAUAAAAFAPz/AAAFAAQAAAAFAP3/AAAFAAUAAAAFAP7/AAAFAAYAAAAFAP//AAACAAUAAAAFAAAAAAACAAUAAAAFAAEAAAACAAUAAAAGAPz/AAAGAAQAAAAGAP3/AAADAAYAAAAGAP7/AAADAAYAAAAGAP//AAADAAYAAAAGAAAAAAADAAYAAAAGAAEAAAAHAAYAAAADAP//AAACAAUAAAADAAAAAAACAAUAAAADAAEAAAACAAUAAAADAPz/AAAFAAQAAAADAP3/AAAFAAUAAAADAP7/AAAFAAYAAAD+/wIAAAAGAAYAAAD+/wMAAAAGAAcAAAD+/wQAAAAAAAYAAAD//wIAAAACAAUAAAD//wMAAAACAAUAAAD//wQAAAABAAYAAAAAAAIAAAACAAUAAAAAAAMAAAACAAUAAAAAAAQAAAABAAYAAAABAAIAAAACAAUAAAABAAMAAAACAAUAAAABAAQAAAABAAYAAAACAAIAAAACAAUAAAACAAMAAAACAAUAAAACAAQAAAABAAYAAAADAAIAAAACAAUAAAADAAMAAAACAAUAAAAEAAIAAAACAAUAAAAEAAMAAAACAAUAAAAEAAQAAAABAAYAAAAFAAIAAAACAAUAAAAFAAMAAAACAAUAAAAFAAQAAAABAAYAAAAGAAIAAAAHAAcAAAAGAAMAAAADAAYAAAAGAAQAAAADAAcAAAADAAQAAAABAAYAAAABAAAAAAACAAUAAAA=")
+tile_set = SubResource("TileSet_ssana")
+script = ExtResource("2_agt4u")
+
+[node name="Furniture bottom" type="TileMapLayer" parent="." unique_id=909350581]
+tile_map_data = PackedByteArray("AAAWAPv/AAADAA0AAAAAAAAAAAAFAAQAAAD///7/AAAFAAoAAAD/////AAAFAAsAAAD//wAAAAAFAAwAAAD//wEAAAAFAA0AAAAAAP7/AAAGAAoAAAAAAP//AAAFAAMAAAAAAAEAAAAFAAUAAAABAP7/AAAHAAoAAAABAP//AAAGAAMAAAABAAAAAAAGAAQAAAABAAEAAAAGAAUAAAACAP7/AAAIAAoAAAACAP//AAAHAAMAAAADAP7/AAAJAAoAAAADAP//AAAIAAMAAAAEAPz/AAAKAAgAAAAEAP3/AAAKAAkAAAAEAP7/AAAKAAoAAAAEAP//AAAJAAMAAAAFAPz/AAALAAgAAAAFAP3/AAALAAkAAAAFAP7/AAALAAoAAAAFAP//AAALAAsAAAACAP3/AAAIAAkAAAADAP3/AAAJAAkAAAD///z/AAAFAAgAAAD///3/AAAFAAkAAAAAAPz/AAAGAAgAAAAAAP3/AAAGAAkAAAABAPz/AAAHAAgAAAABAP3/AAAHAAkAAAAAAAIAAAAFAAYAAAAAAAMAAAAFAAcAAAABAAIAAAAGAAYAAAABAAMAAAAGAAcAAAACAAAAAAAHAAQAAAACAAEAAAAHAAUAAAACAAIAAAAHAAYAAAACAAMAAAAHAAcAAAADAAAAAAAIAAQAAAADAAEAAAAIAAUAAAADAAIAAAAIAAYAAAADAAMAAAAIAAcAAAAEAAAAAAAJAAQAAAAEAAEAAAAJAAUAAAAEAAIAAAAJAAYAAAAEAAMAAAAJAAcAAAA=")
+tile_set = SubResource("TileSet_m4x2o")
+
+[node name="Furniture top" type="TileMapLayer" parent="." unique_id=1716639044]
+tile_map_data = PackedByteArray("AAAWAPv/AAADAA0AAAAAAAAAAAAGAAwAAAD///7/AAAFAAoAAAD/////AAAFAAsAAAD//wAAAAAFAAwAAAD//wEAAAAFAA0AAAAAAP7/AAAGAAoAAAAAAP//AAAGAAsAAAAAAAEAAAAGAA0AAAABAP7/AAAHAAoAAAABAP//AAAHAAsAAAABAAAAAAAHAAwAAAABAAEAAAAHAA0AAAACAP7/AAAIAAoAAAACAP//AAAIAAsAAAADAP7/AAAJAAoAAAADAP//AAAJAAsAAAAEAPz/AAAKAAgAAAAEAP3/AAAKAAkAAAAEAP7/AAAKAAoAAAAEAP//AAAKAAsAAAAFAPz/AAALAAgAAAAFAP3/AAALAAkAAAAFAP7/AAALAAoAAAAFAP//AAALAAsAAAACAP3/AAAIAAkAAAADAP3/AAAJAAkAAAD///z/AAAFAAgAAAD///3/AAAFAAkAAAAAAPz/AAAGAAgAAAAAAP3/AAAGAAkAAAABAPz/AAAHAAgAAAABAP3/AAAHAAkAAAA=")
+tile_set = SubResource("TileSet_m4x2o")
+
+[node name="Player" parent="." unique_id=1530642053 instance=ExtResource("4_ly4uh")]
+position = Vector2(353, 90)
+
+[node name="NightModule" type="CanvasModulate" parent="." unique_id=1813325200]
+color = Color(0.325335, 0.26981834, 0.45188498, 1)

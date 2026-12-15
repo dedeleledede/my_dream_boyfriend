@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bqe5qy62ydfvk" path="res://area_0/area0_tileset.png" id="1_jku0l"]
 [ext_resource type="Script" uid="uid://cqbd2u6nqu125" path="res://area_0/area_0_1.gd" id="1_x1h4b"]
 [ext_resource type="Texture2D" uid="uid://b8y13a6p6ggkb" path="res://area_0/area0_furniture.png" id="2_6v2ak"]
+[ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="3_svag2"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="3_x1h4b"]
 [ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="4_1mex5"]
 [ext_resource type="PackedScene" uid="uid://dvjvkw31bd0gv" path="res://NPC/boyfriend.tscn" id="5_6v2ak"]
@@ -18,6 +19,8 @@ texture_region_size = Vector2i(128, 128)
 0:6/0 = 0
 0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 2:5/0 = 0
+2:5/0/terrain_set = 0
+2:5/0/custom_data_0 = "wood"
 2:6/0 = 0
 2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 3:6/0 = 0
@@ -39,19 +42,30 @@ texture_region_size = Vector2i(128, 128)
 5:6/0 = 0
 5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 6:6/0 = 0
+6:6/0/terrain_set = 0
 6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(34, -64, 33, 64, -64, 64, -64, -64)
+6:6/0/custom_data_0 = "wood"
 7:6/0 = 0
+7:6/0/terrain_set = 0
 7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-34, -64, -33, 64, 64, 64, 64, -64)
+7:6/0/custom_data_0 = "wood"
 6:7/0 = 0
+6:7/0/terrain_set = 0
 6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(34, -64, 33, 64, -64, 64, -64, -64)
+6:7/0/custom_data_0 = "wood"
 7:7/0 = 0
+7:7/0/terrain_set = 0
 7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-34, -64, -33, 64, 64, 64, 64, -64)
+7:7/0/custom_data_0 = "wood"
 1:5/0 = 0
 1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 
 [sub_resource type="TileSet" id="TileSet_iivr6"]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+custom_data_layer_0/name = "footstep_sound"
+custom_data_layer_0/type = 4
 sources/0 = SubResource("TileSetAtlasSource_ngr50")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hwma6"]
@@ -422,6 +436,11 @@ _data = {
 &"cutscene_home_event2a": SubResource("Animation_svag2")
 }
 
+[sub_resource type="Gradient" id="Gradient_svag2"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jso0p"]
+gradient = SubResource("Gradient_svag2")
+
 [node name="Area01" type="Node2D" unique_id=1226408319]
 script = ExtResource("1_x1h4b")
 
@@ -430,6 +449,7 @@ script = ExtResource("1_x1h4b")
 [node name="Tileset" type="TileMapLayer" parent="Base" unique_id=41939280]
 tile_map_data = PackedByteArray("AAACAAAAAAACAAUAAAACAAEAAAACAAUAAAACAAIAAAACAAUAAAADAAIAAAACAAUAAAADAAMAAAACAAUAAAAEAAMAAAACAAUAAAAFAAMAAAACAAUAAAAFAAIAAAACAAUAAAAFAAEAAAACAAUAAAAEAAEAAAACAAUAAAAEAAAAAAACAAUAAAADAAAAAAACAAUAAAAGAAMAAAACAAUAAAAGAAIAAAACAAUAAAAGAAEAAAACAAUAAAAGAAAAAAACAAUAAAAFAAAAAAACAAUAAAADAAEAAAACAAUAAAACAAMAAAACAAUAAAAEAAIAAAACAAUAAAACAP3/AAAFAAQAAAACAP7/AAAFAAUAAAACAP//AAAFAAYAAAADAP3/AAAFAAQAAAADAP7/AAAFAAUAAAADAP//AAAFAAYAAAAEAP3/AAAFAAQAAAAEAP7/AAAFAAUAAAAEAP//AAAFAAYAAAAFAP3/AAAFAAQAAAAFAP7/AAAFAAUAAAAFAP//AAAFAAYAAAAGAP3/AAAFAAQAAAAGAP7/AAAFAAUAAAAGAP//AAAFAAYAAAAEAAQAAAACAAUAAAAEAAUAAAACAAUAAAAEAAYAAAACAAUAAAAFAAQAAAACAAUAAAAFAAUAAAACAAUAAAAFAAYAAAACAAUAAAAGAAQAAAACAAUAAAAGAAUAAAACAAUAAAAGAAYAAAACAAUAAAAHAAAAAAACAAUAAAAHAAEAAAACAAUAAAAIAAEAAAACAAUAAAAIAAIAAAACAAUAAAAIAAMAAAACAAUAAAAJAAMAAAACAAUAAAAJAAQAAAACAAUAAAAJAAUAAAACAAUAAAAIAAUAAAACAAUAAAAIAAYAAAACAAUAAAAHAAYAAAACAAUAAAAHAAUAAAACAAUAAAAHAAQAAAACAAUAAAAHAAMAAAACAAUAAAAHAAIAAAACAAUAAAAIAAQAAAACAAUAAAAIAAAAAAACAAUAAAAJAAAAAAACAAUAAAAJAAEAAAACAAUAAAAJAAIAAAACAAUAAAAJAAYAAAACAAUAAAAHAP3/AAAFAAQAAAAHAP7/AAAFAAUAAAAHAP//AAAFAAYAAAAIAP3/AAAFAAQAAAAIAP7/AAAFAAUAAAAIAP//AAAFAAYAAAAJAP3/AAAFAAQAAAAJAP7/AAAFAAUAAAAJAP//AAAFAAYAAAAKAP3/AAAGAAQAAAABAP3/AAAEAAQAAAABAAEAAAAGAAYAAAABAAIAAAAGAAcAAAADAAQAAAACAAUAAAACAAQAAAACAAUAAAABAAMAAAABAAQAAAABAAQAAAABAAQAAAABAAAAAAABAAQAAAABAP//AAABAAQAAAABAP7/AAABAAQAAAAKAP7/AAADAAYAAAAKAP//AAADAAYAAAAKAAAAAAADAAYAAAAKAAEAAAADAAYAAAAKAAIAAAADAAYAAAAKAAMAAAADAAYAAAAKAAQAAAADAAYAAAAKAAUAAAAHAAYAAAAKAAYAAAAHAAcAAAADAAUAAAACAAYAAAADAAYAAAABAAQAAAADAAcAAAABAAQAAAADAAgAAAAGAAYAAAADAAkAAAAGAAcAAAAEAAcAAAACAAUAAAAEAAgAAAACAAUAAAAEAAkAAAACAAUAAAAGAAkAAAACAAUAAAAGAAgAAAACAAUAAAAGAAcAAAACAAUAAAAFAAcAAAACAAUAAAAFAAgAAAACAAUAAAAFAAkAAAACAAUAAAAHAAkAAAACAAUAAAAIAAkAAAACAAUAAAAIAAgAAAACAAUAAAAIAAcAAAACAAUAAAAHAAcAAAACAAUAAAAHAAgAAAACAAUAAAAJAAkAAAACAAUAAAAJAAgAAAACAAUAAAAJAAcAAAACAAUAAAAKAAcAAAADAAYAAAAKAAgAAAADAAYAAAAKAAkAAAADAAYAAAADAAwAAAAAAAYAAAAEAAwAAAABAAYAAAAFAAwAAAABAAYAAAAGAAwAAAABAAYAAAAHAAwAAAABAAYAAAAIAAwAAAABAAYAAAAJAAwAAAABAAYAAAAKAAwAAAADAAcAAAADAAsAAAABAAQAAAAEAAsAAAACAAUAAAAFAAsAAAACAAUAAAAGAAsAAAACAAUAAAAHAAsAAAACAAUAAAAIAAsAAAACAAUAAAAJAAsAAAACAAUAAAAKAAsAAAADAAYAAAADAAoAAAABAAQAAAAKAAoAAAADAAYAAAAEAAoAAAACAAUAAAAFAAoAAAACAAUAAAAGAAoAAAACAAUAAAAHAAoAAAACAAUAAAAIAAoAAAACAAUAAAAJAAoAAAACAAUAAAACAAUAAAABAAYAAAABAAUAAAAAAAYAAAA=")
 tile_set = SubResource("TileSet_iivr6")
+script = ExtResource("3_svag2")
 
 [node name="GroundLayer" type="TileMapLayer" parent="Base" unique_id=999540461]
 tile_map_data = PackedByteArray("AAAEAP//AAAKAAQAAAADAAIAAAAKAAYAAAA=")
@@ -474,6 +494,24 @@ texture = ExtResource("7_1mex5")
 [node name="InteractBalcony" parent="." unique_id=1871968309 instance=ExtResource("8_hwma6")]
 position = Vector2(1311, 768)
 id = "balcony_try"
-destroy_after_use = false
+
+[node name="InteractBook" parent="." unique_id=79631676 instance=ExtResource("8_hwma6")]
+position = Vector2(1016, 1141)
+id = "book_inspect"
+
+[node name="InteractBook2" parent="." unique_id=1161864792 instance=ExtResource("8_hwma6")]
+position = Vector2(1231, 1280)
+id = "bookshelf_inspect"
+
+[node name="Ending3" type="Node2D" parent="." unique_id=2100886390]
+visible = false
+
+[node name="NightModule" type="CanvasModulate" parent="Ending3" unique_id=1500088418]
+color = Color(0.325335, 0.26981834, 0.45188498, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Ending3" unique_id=1511412039]
+position = Vector2(1232, 767.5)
+scale = Vector2(2.4374998, 3.2656252)
+texture = SubResource("GradientTexture2D_jso0p")
 
 [editable path="Travel"]

@@ -1,72 +1,80 @@
 extends Control
+
+signal chosen(slot_index: int)
+
+@export var load_mode := false
+var slot := 1
+
 @onready var empty_slot: TextureButton = $EmptySlot
 @onready var filled_slot: TextureButton = $FilledSlot
 
 @onready var save_question: Label = $EmptySlot/SaveQuestion
 @onready var overwrite_question: Label = $FilledSlot/OverwriteQuestion
-@onready var slot_full: Label = $FilledSlot/SlotFull
-@onready var lovemeter_gauge: Control = $FilledSlot/LovemeterGauge
+
+@onready var lovemeter_gauge: TextureProgressBar = $FilledSlot/LovemeterGauge/TextureProgressBar
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func show_filled(filled: bool) -> void:
+	var had_focus := empty_slot.has_focus() or filled_slot.has_focus()
+	empty_slot.visible = not filled
+	filled_slot.visible = filled
+	lovemeter_gauge.get_parent_control().visible = filled
+	if filled:
+		lovemeter_gauge.value = SaveManager.get_slot_lovemeter(slot)
+	if had_focus:
+		focus_button()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
+func focus_button() -> void:
+	(filled_slot if filled_slot.visible else empty_slot).grab_focus()
+
+
 func _on_empty_slot_pressed() -> void:
-	empty_slot.visible = false
-	filled_slot.visible = true
-	slot_full.visible = true
-	lovemeter_gauge.visible = true
-	filled_slot.grab_focus()
-	pass # Replace with function body.
+	if load_mode:
+		return
+	chosen.emit(slot)
+
+
+func _on_filled_slot_pressed() -> void:
+	chosen.emit(slot)
+
 
 #-------------------------
 
 func _on_empty_slot_focus_entered() -> void:
+	if load_mode:
+		return
 	save_question.visible = true
-	
-	pass # Replace with function body.
-
 
 func _on_empty_slot_focus_exited() -> void:
+	if load_mode:
+		return
 	save_question.visible = false
-	pass # Replace with function body.
-
 
 func _on_empty_slot_mouse_entered() -> void:
+	if load_mode:
+		return
 	save_question.visible = true
-	pass # Replace with function body.
-
 
 func _on_empty_slot_mouse_exited() -> void:
+	if load_mode:
+		return
 	save_question.visible = false
-	pass # Replace with function body.
-	
+
+
 #--------------------------------------
 
 func _on_filled_slot_focus_entered() -> void:
-	overwrite_question.visible = true
-	slot_full.visible = false
-	pass # Replace with function body.
+	overwrite_question.visible = not load_mode
 
 func _on_filled_slot_mouse_entered() -> void:
-	overwrite_question.visible = true
-	slot_full.visible = true
-	pass # Replace with function body.
-	
+	overwrite_question.visible = not load_mode
+
+
 #------------------
 
 func _on_filled_slot_focus_exited() -> void:
 	overwrite_question.visible = false
-	slot_full.visible = true
-	pass # Replace with function body.
 
 func _on_filled_slot_mouse_exited() -> void:
 	overwrite_question.visible = false
-	slot_full.visible = true
-	pass # Replace with function body.

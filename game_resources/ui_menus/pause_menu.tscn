@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dmvrnwl0jpjmw" path="res://game_resources/ui_menus/pause_menu.gd" id="1_7d1xp"]
 [ext_resource type="PackedScene" uid="uid://cv32xrn74w5a7" path="res://game_resources/ui_elements/menu_frame.tscn" id="2_u0d6h"]
-[ext_resource type="PackedScene" uid="uid://ct1s6mxpiakml" path="res://game_resources/ui_elements/custom_button.tscn" id="3_htmss"]
+[ext_resource type="Texture2D" uid="uid://b4ded7g5pif38" path="res://ui_resources/button_idle.png" id="4_7pjr1"]
 [ext_resource type="Texture2D" uid="uid://7p7evkn4t8v4" path="res://ui_resources/frame_decor_mc_offdream.png" id="4_p5okb"]
 [ext_resource type="PackedScene" uid="uid://dsuelamhytdpl" path="res://game_resources/ui_elements/lovemeter_gauge.tscn" id="5_57jg7"]
+[ext_resource type="Texture2D" uid="uid://cppswjsikpcld" path="res://ui_resources/button_selected.png" id="5_t5kem"]
+[ext_resource type="Texture2D" uid="uid://bk2xqqn1kk4y5" path="res://ui_resources/button_disabled.png" id="6_ire6g"]
+[ext_resource type="FontFile" uid="uid://cj5nl5ejy0b2d" path="res://game_resources/font/PixelifySans-Regular.ttf" id="7_pfaq0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iivr6"]
 
@@ -58,41 +61,135 @@ offset_top = 64.0
 offset_right = 632.0
 offset_bottom = 1008.0
 scale = Vector2(0.5, 0.5)
-theme_override_constants/separation = 250
+theme_override_constants/separation = 60
 
-[node name="save" parent="Anchor/Panel/VBoxContainer" unique_id=668693985 instance=ExtResource("3_htmss")]
+[node name="Save" type="TextureButton" parent="Anchor/Panel/VBoxContainer" unique_id=1753634238]
+unique_name_in_owner = true
 layout_mode = 2
+texture_normal = ExtResource("4_7pjr1")
+texture_hover = ExtResource("5_t5kem")
+texture_disabled = ExtResource("6_ire6g")
+texture_focused = ExtResource("5_t5kem")
 
-[node name="TextureButton" parent="Anchor/Panel/VBoxContainer/save" index="0" unique_id=949703461]
-button_text = "Save"
+[node name="Label" type="Label" parent="Anchor/Panel/VBoxContainer/Save" unique_id=288914117]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.008103727
+anchor_top = 0.01754386
+anchor_right = 0.9967585
+anchor_bottom = 0.9707602
+theme_override_colors/font_color = Color(0.05490196, 0.023529412, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("7_pfaq0")
+theme_override_font_sizes/font_size = 60
+text = "Save"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="inventory" parent="Anchor/Panel/VBoxContainer" unique_id=1865926794 instance=ExtResource("3_htmss")]
+[node name="Inventory" type="TextureButton" parent="Anchor/Panel/VBoxContainer" unique_id=3860263]
+unique_name_in_owner = true
 layout_mode = 2
+texture_normal = ExtResource("4_7pjr1")
+texture_hover = ExtResource("5_t5kem")
+texture_disabled = ExtResource("6_ire6g")
+texture_focused = ExtResource("5_t5kem")
 
-[node name="TextureButton" parent="Anchor/Panel/VBoxContainer/inventory" index="0" unique_id=949703461]
-button_text = "Inventory"
+[node name="Label" type="Label" parent="Anchor/Panel/VBoxContainer/Inventory" unique_id=1799761653]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.008103727
+anchor_top = 0.01754386
+anchor_right = 0.9967585
+anchor_bottom = 0.9707602
+theme_override_colors/font_color = Color(0.05490196, 0.023529412, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("7_pfaq0")
+theme_override_font_sizes/font_size = 60
+text = "Inventory"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="option" parent="Anchor/Panel/VBoxContainer" unique_id=385869144 instance=ExtResource("3_htmss")]
+[node name="Options" type="TextureButton" parent="Anchor/Panel/VBoxContainer" unique_id=481106663]
+unique_name_in_owner = true
 layout_mode = 2
+texture_normal = ExtResource("4_7pjr1")
+texture_hover = ExtResource("5_t5kem")
+texture_disabled = ExtResource("6_ire6g")
+texture_focused = ExtResource("5_t5kem")
 
-[node name="TextureButton" parent="Anchor/Panel/VBoxContainer/option" index="0" unique_id=949703461]
-button_text = "Options"
+[node name="Label" type="Label" parent="Anchor/Panel/VBoxContainer/Options" unique_id=2080078298]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.008103727
+anchor_top = 0.01754386
+anchor_right = 0.9967585
+anchor_bottom = 0.9707602
+theme_override_colors/font_color = Color(0.05490196, 0.023529412, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("7_pfaq0")
+theme_override_font_sizes/font_size = 60
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="exit" parent="Anchor/Panel/VBoxContainer" unique_id=1911306201 instance=ExtResource("3_htmss")]
+[node name="Credits" type="TextureButton" parent="Anchor/Panel/VBoxContainer" unique_id=405674966]
+unique_name_in_owner = true
 layout_mode = 2
+texture_normal = ExtResource("4_7pjr1")
+texture_hover = ExtResource("5_t5kem")
+texture_disabled = ExtResource("6_ire6g")
+texture_focused = ExtResource("5_t5kem")
 
-[node name="TextureButton" parent="Anchor/Panel/VBoxContainer/exit" index="0" unique_id=949703461]
-button_text = "Exit"
+[node name="Label" type="Label" parent="Anchor/Panel/VBoxContainer/Credits" unique_id=1718988663]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.008103727
+anchor_top = 0.01754386
+anchor_right = 0.9967585
+anchor_bottom = 0.9707602
+theme_override_colors/font_color = Color(0.05490196, 0.023529412, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("7_pfaq0")
+theme_override_font_sizes/font_size = 60
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit" type="TextureButton" parent="Anchor/Panel/VBoxContainer" unique_id=104024343]
+unique_name_in_owner = true
+layout_mode = 2
+texture_normal = ExtResource("4_7pjr1")
+texture_hover = ExtResource("5_t5kem")
+texture_disabled = ExtResource("6_ire6g")
+texture_focused = ExtResource("5_t5kem")
+
+[node name="Label" type="Label" parent="Anchor/Panel/VBoxContainer/Exit" unique_id=1947991435]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.008103727
+anchor_top = 0.01754386
+anchor_right = 0.9967585
+anchor_bottom = 0.9707602
+theme_override_colors/font_color = Color(0.05490196, 0.023529412, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("7_pfaq0")
+theme_override_font_sizes/font_size = 60
+text = "Exit Game"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="LovemeterGauge" parent="Anchor" unique_id=2080986599 instance=ExtResource("5_57jg7")]
 layout_mode = 0
-offset_left = 182.0
-offset_top = 709.0
-offset_right = 182.0
-offset_bottom = 709.0
+offset_left = 179.0
+offset_top = 807.0
+offset_right = 179.0
+offset_bottom = 807.0
+
+[connection signal="focus_entered" from="Anchor/Panel/VBoxContainer/Save" to="." method="_on_save_focus_entered"]
+[connection signal="pressed" from="Anchor/Panel/VBoxContainer/Save" to="." method="_on_save_pressed"]
+[connection signal="focus_entered" from="Anchor/Panel/VBoxContainer/Inventory" to="." method="_on_inventory_focus_entered"]
+[connection signal="pressed" from="Anchor/Panel/VBoxContainer/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="focus_entered" from="Anchor/Panel/VBoxContainer/Options" to="." method="_on_options_focus_entered"]
+[connection signal="pressed" from="Anchor/Panel/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="focus_entered" from="Anchor/Panel/VBoxContainer/Credits" to="." method="_on_credits_focus_entered"]
+[connection signal="pressed" from="Anchor/Panel/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="focus_entered" from="Anchor/Panel/VBoxContainer/Exit" to="." method="_on_exit_focus_entered"]
+[connection signal="pressed" from="Anchor/Panel/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
 
 [editable path="Anchor/MenuFrame"]
-[editable path="Anchor/Panel/VBoxContainer/save"]
-[editable path="Anchor/Panel/VBoxContainer/inventory"]
-[editable path="Anchor/Panel/VBoxContainer/option"]
-[editable path="Anchor/Panel/VBoxContainer/exit"]
+[editable path="Anchor/LovemeterGauge"]

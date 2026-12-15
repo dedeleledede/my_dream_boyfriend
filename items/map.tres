@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://6ffxnmtbxjyp"]
+
+[ext_resource type="Texture2D" uid="uid://csk0m45obeht6" path="res://items/map_icon.png" id="1_ay4o1"]
+[ext_resource type="Texture2D" uid="uid://cnwtlqcv5k7m6" path="res://items/map1_inspect.png" id="2_38gwi"]
+[ext_resource type="Script" uid="uid://ccmxaag5tt7mg" path="res://inventory/item.gd" id="2_53mq3"]
+[ext_resource type="Texture2D" uid="uid://bx7k5ojgb34up" path="res://items/map2_inspect.png" id="4_gxhq5"]
+[ext_resource type="Texture2D" uid="uid://dokxnx0d1mcpi" path="res://items/map3_inspect.png" id="5_64owy"]
+
+[resource]
+script = ExtResource("2_53mq3")
+id = "map"
+name = "Map"
+description = "A map to the wheat fields. It's divided in quadrants."
+icon = ExtResource("1_ay4o1")
+stages = Array[Texture2D]([ExtResource("2_38gwi"), ExtResource("4_gxhq5"), ExtResource("5_64owy")])
+inspection_image = ExtResource("2_38gwi")
+metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

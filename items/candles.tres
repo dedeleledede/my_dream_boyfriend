@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bbt3p0lvrg7cw"]
+
+[ext_resource type="Texture2D" uid="uid://d30pvxall2p3x" path="res://items/candles_icon.png" id="1_gtyxb"]
+[ext_resource type="Script" uid="uid://ccmxaag5tt7mg" path="res://inventory/item.gd" id="2_lpedd"]
+
+[resource]
+script = ExtResource("2_lpedd")
+can_inspect = false
+id = "candles"
+name = "Candles"
+description = "Candles and a lighter. Enough to make some light."
+icon = ExtResource("1_gtyxb")
+metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

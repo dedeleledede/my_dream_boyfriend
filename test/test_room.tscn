@@ -104,7 +104,6 @@ position = Vector2(-626, 113)
 scale = Vector2(3, 3)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=365450202]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_jso0p")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1721896001 groups=["navigation"]]

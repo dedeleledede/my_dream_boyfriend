@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b84mmua6uyktb"]
 
+[ext_resource type="Script" uid="uid://bjn3hcg2lhojk" path="res://game_resources/ui_menus/options_menu.gd" id="1_68c42"]
 [ext_resource type="PackedScene" uid="uid://cv32xrn74w5a7" path="res://game_resources/ui_elements/menu_frame.tscn" id="1_jc8rv"]
 [ext_resource type="Texture2D" uid="uid://ljgkas1amg3m" path="res://ui_resources/gauge_empty.png" id="2_2px5n"]
 [ext_resource type="FontFile" uid="uid://cj5nl5ejy0b2d" path="res://game_resources/font/PixelifySans-Regular.ttf" id="2_cmq6l"]
@@ -63,6 +64,7 @@ texture = ExtResource("4_jc8rv")
 [sub_resource type="ImageTexture" id="ImageTexture_jc8rv"]
 
 [node name="Options" type="CanvasLayer" unique_id=344346571]
+script = ExtResource("1_68c42")
 
 [node name="Anchor" type="Control" parent="." unique_id=668316102]
 layout_mode = 3
@@ -175,8 +177,9 @@ theme_override_icons/grabber_highlight = SubResource("ImageTexture_fefqi")
 theme_override_styles/slider = SubResource("StyleBoxFlat_cs1wa")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_2px5n")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cmq6l")
-step = 10.0
-value = 100.0
+max_value = 1.0
+step = 0.1
+value = 0.5
 
 [node name="TextureRect" type="TextureRect" parent="Anchor/Content/Column/Row/Slider" unique_id=65233904]
 layout_mode = 1
@@ -212,7 +215,7 @@ text = "Music"
 [node name="Slider" type="Control" parent="Anchor/Content/Column/Row2" unique_id=1023936772]
 layout_mode = 2
 
-[node name="VolumeAmbience" type="HSlider" parent="Anchor/Content/Column/Row2/Slider" unique_id=129891509]
+[node name="VolumeMusic" type="HSlider" parent="Anchor/Content/Column/Row2/Slider" unique_id=129891509]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -230,8 +233,9 @@ theme_override_icons/grabber_highlight = SubResource("ImageTexture_fefqi")
 theme_override_styles/slider = SubResource("StyleBoxFlat_cs1wa")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_2px5n")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cmq6l")
-step = 10.0
-value = 100.0
+max_value = 1.0
+step = 0.1
+value = 0.5
 
 [node name="TextureRect" type="TextureRect" parent="Anchor/Content/Column/Row2/Slider" unique_id=1027330425]
 layout_mode = 1
@@ -267,7 +271,7 @@ text = "SFX"
 [node name="Slider" type="Control" parent="Anchor/Content/Column/Row3" unique_id=1806521956]
 layout_mode = 2
 
-[node name="VolumeAmbience" type="HSlider" parent="Anchor/Content/Column/Row3/Slider" unique_id=2123605592]
+[node name="VolumeSFX" type="HSlider" parent="Anchor/Content/Column/Row3/Slider" unique_id=2123605592]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -285,8 +289,9 @@ theme_override_icons/grabber_highlight = SubResource("ImageTexture_fefqi")
 theme_override_styles/slider = SubResource("StyleBoxFlat_cs1wa")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_2px5n")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cmq6l")
-step = 10.0
-value = 100.0
+max_value = 1.0
+step = 0.1
+value = 0.5
 
 [node name="TextureRect" type="TextureRect" parent="Anchor/Content/Column/Row3/Slider" unique_id=1666223906]
 layout_mode = 1
@@ -332,5 +337,10 @@ theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_xxgb
 theme_override_styles/focus = SubResource("StyleBoxTexture_68c42")
 theme_override_icons/checked = SubResource("ImageTexture_fa3av")
 theme_override_icons/unchecked = SubResource("ImageTexture_jc8rv")
+
+[connection signal="value_changed" from="Anchor/Content/Column/Row/Slider/VolumeAmbience" to="." method="_on_volume_ambience_value_changed"]
+[connection signal="value_changed" from="Anchor/Content/Column/Row2/Slider/VolumeMusic" to="." method="_on_volume_music_value_changed"]
+[connection signal="value_changed" from="Anchor/Content/Column/Row3/Slider/VolumeSFX" to="." method="_on_volume_sfx_value_changed"]
+[connection signal="toggled" from="Anchor/Content/Column/HBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
 
 [editable path="Anchor/MenuFrame"]

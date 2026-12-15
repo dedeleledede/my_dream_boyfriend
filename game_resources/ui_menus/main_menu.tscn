@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d3ne0skfah41h"]
 
+[ext_resource type="Script" uid="uid://brvtckhqt4tmk" path="res://game_resources/ui_menus/main_menu.gd" id="1_1rxfa"]
 [ext_resource type="Texture2D" uid="uid://br0114oih4pmb" path="res://ui_resources/mainmenu_bg.png" id="1_p16j0"]
 [ext_resource type="Texture2D" uid="uid://c548duo1vfhck" path="res://ui_resources/logodreambf.png" id="2_0qq0q"]
 [ext_resource type="Texture2D" uid="uid://de0b5wj8h7hvd" path="res://ui_resources/mainmenu_box.png" id="2_875om"]
@@ -60,6 +61,7 @@ _data = {
 }
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1603667372]
+script = ExtResource("1_1rxfa")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1284490119]
 offset_right = 40.0
@@ -173,3 +175,12 @@ text = "QUIT
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=573959162]
 libraries/ = SubResource("AnimationLibrary_xmnpy")
 autoplay = &"logo_float"
+
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/NewGame" to="." method="_on_new_game_focus_entered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Load" to="." method="_on_load_focus_entered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Load" to="." method="_on_load_pressed"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_focus_entered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_focus_entered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

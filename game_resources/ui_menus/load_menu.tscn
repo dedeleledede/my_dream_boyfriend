@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://d2h7dnxjejm2e"]
 
+[ext_resource type="Script" uid="uid://dr3u0lpvqym76" path="res://game_resources/ui_menus/load_menu.gd" id="1_aa7e3"]
 [ext_resource type="PackedScene" uid="uid://cv32xrn74w5a7" path="res://game_resources/ui_elements/menu_frame.tscn" id="1_x4pjt"]
 [ext_resource type="PackedScene" uid="uid://dyx0chrdvutek" path="res://game_resources/save_slot.tscn" id="2_p3cq8"]
 
 [node name="Load" type="CanvasLayer" unique_id=1047987350]
+script = ExtResource("1_aa7e3")
 
 [node name="Anchor" type="Control" parent="." unique_id=1912899270]
 layout_mode = 3
@@ -30,7 +32,8 @@ modulate = Color(0.49411765, 0.5254902, 0.8862745, 1)
 [node name="MenuTitle" parent="Anchor/MenuFrame/Header" index="1" unique_id=1679761798]
 text = "LOAD"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=271427701]
+[node name="VBoxContainer" type="VBoxContainer" parent="Anchor" unique_id=271427701]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15039063
 anchor_top = 0.15039063
@@ -41,13 +44,19 @@ grow_vertical = 2
 theme_override_constants/separation = 280
 metadata/_edit_use_anchors_ = true
 
-[node name="SaveSlot" parent="VBoxContainer" unique_id=2021591436 instance=ExtResource("2_p3cq8")]
+[node name="SaveSlot" parent="Anchor/VBoxContainer" unique_id=2021591436 instance=ExtResource("2_p3cq8")]
 layout_mode = 2
+focus_mode = 2
+load_mode = true
 
-[node name="SaveSlot2" parent="VBoxContainer" unique_id=1024308095 instance=ExtResource("2_p3cq8")]
+[node name="SaveSlot2" parent="Anchor/VBoxContainer" unique_id=1024308095 instance=ExtResource("2_p3cq8")]
 layout_mode = 2
+focus_mode = 2
+load_mode = true
 
-[node name="SaveSlot3" parent="VBoxContainer" unique_id=618149867 instance=ExtResource("2_p3cq8")]
+[node name="SaveSlot3" parent="Anchor/VBoxContainer" unique_id=618149867 instance=ExtResource("2_p3cq8")]
 layout_mode = 2
+focus_mode = 2
+load_mode = true
 
 [editable path="Anchor/MenuFrame"]

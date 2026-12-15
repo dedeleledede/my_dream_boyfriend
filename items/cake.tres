@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://lowkh5nv2vmw"]
+
+[ext_resource type="Texture2D" uid="uid://cr6x20xriprhv" path="res://items/cake_icon.png" id="1_xlakf"]
+[ext_resource type="Script" uid="uid://ccmxaag5tt7mg" path="res://inventory/item.gd" id="2_74a7f"]
+
+[resource]
+script = ExtResource("2_74a7f")
+can_inspect = false
+id = "cake"
+name = "Birthday Cake"
+description = "Even if it is your favorite, it makes you feel bittersweet."
+icon = ExtResource("1_xlakf")
+metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

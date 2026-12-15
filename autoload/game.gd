@@ -5,9 +5,25 @@ var pause_menu: Node = null
 
 #stuff to save
 
-var flags := {
+#var DEFAULT_FLAGS := {
+	#"boyfriend_talk_index": 0,
+	#"lovemeterstage": 0,
+	#"home_stage": 1,
+	#"bf_dialogue_available": false,
+	#"home_event1_1": false,
+	#"home_event1_2": true, #setting it to true first to lock it until requirements are met 
+	#"home_event1_3": true, #notice how subsequential events in the same area are locked
+	#"home_event2": false,
+	#"home_event3": false,
+	#"ending_event_dream": false,
+	#"ending_event_nightmare": false,
+	#"ending_event_lucid":false}
+
+
+var DEFAULT_FLAGS := {
+	"boyfriend_talk_index": 0,
 	"lovemeterstage": 0,
-	"home_stage": 1,
+	"home_stage": 2,
 	"bf_dialogue_available": false,
 	"home_event1_1": false,
 	"home_event1_2": true, #setting it to true first to lock it until requirements are met 
@@ -24,7 +40,36 @@ var consumed_interactables: Dictionary = {}
 #unlocked are interactables that need something to happen before being interactable
 var unlocked_interactables: Dictionary = {}
 
-#----------------------
+var flags: Dictionary = DEFAULT_FLAGS.duplicate(true)
+
+#----- saving
+
+func reset_progress() -> void:
+	flags = DEFAULT_FLAGS.duplicate(true)
+	consumed_interactables = {}
+	unlocked_interactables = {}
+	set_world(World.AWAKE)
+
+func get_save_data() -> Dictionary:
+	return {
+		"flags": flags.duplicate(true),
+		"consumed_interactables": consumed_interactables.duplicate(true),
+		"unlocked_interactables": unlocked_interactables.duplicate(true),
+		"world": world
+	}
+
+func load_save_data(saved: Dictionary) -> void:
+	reset_progress()
+	flags.merge(saved.get("flags", {}), true)
+	for key in DEFAULT_FLAGS:
+		if DEFAULT_FLAGS[key] is int:
+			flags[key] = int(flags[key])
+	consumed_interactables = saved.get("consumed_interactables", {}).duplicate(true)
+	unlocked_interactables = saved.get("unlocked_interactables", {}).duplicate(true)
+	set_world(int(saved.get("world", World.AWAKE)) as World)
+
+
+#---------------------- interactions
 
 signal interacted(id: String)
 
@@ -63,6 +108,9 @@ func close_pause() -> void:
 	pause_menu.queue_free()
 	pause_menu = null
 	get_tree().paused = false
+	Game.set_state(Game.State.EXPLORATION)
+
+#----------------------
 
 signal state_changed(old_state: State, new_state: State)
 signal world_changed(world: World)
@@ -109,6 +157,8 @@ func can_player_move() -> bool:
 
 func can_open_inventory() -> bool:
 	return (
-		state == State.EXPLORATION
-		and world == World.DREAM
+		#state == State.EXPLORATION
+		world == World.DREAM
 	)
+	
+	

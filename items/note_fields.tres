@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bsv8omwdl5vot"]
+
+[ext_resource type="Texture2D" uid="uid://btr1u2djj8qds" path="res://items/note_dirty_inspect.png" id="1_bvkc6"]
+[ext_resource type="Script" uid="uid://ccmxaag5tt7mg" path="res://inventory/item.gd" id="2_vqeib"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2j05q"]
+load_path = "res://.godot/imported/note_dirty_icon.png-efb0e96e37494f1ab91311b60108d0e0.ctex"
+
+[resource]
+script = ExtResource("2_vqeib")
+id = "note_2"
+name = "Dirty Sticky Note"
+description = "A note you found in the wheat fields."
+icon = SubResource("CompressedTexture2D_2j05q")
+inspection_image = ExtResource("1_bvkc6")
+inspection_text = "Lately I've been having weird dreams, [...] followed me [...] I need to visit [...] This can't be normal.
+
+Note to [...]:
+[...] once.
+[...] bottom seats.
+Wait.
+Knock twice.
+[...] outside.
+"
+metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

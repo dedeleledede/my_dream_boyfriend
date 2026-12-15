@@ -239,7 +239,7 @@ _data = {
 &"bounce_interact_bubble": SubResource("Animation_t84tr")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1530642053]
+[node name="Player" type="CharacterBody2D" unique_id=1530642053 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_yw30f")
 
@@ -288,9 +288,9 @@ texture_over = ExtResource("9_8t03j")
 texture_progress = ExtResource("8_8t03j")
 metadata/_edit_use_anchors_ = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1389825203]
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1389825203]
 sprite_frames = SubResource("SpriteFrames_ml1ua")
-animation = &"idle_down"
+animation = &"walk_left"
 
 [node name="pointerBubble" type="TextureRect" parent="." unique_id=92052744]
 visible = false
@@ -304,3 +304,5 @@ texture = ExtResource("10_8t03j")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=247997149]
 libraries/ = SubResource("AnimationLibrary_2ieo8")
 autoplay = &"bounce_interact_bubble"
+
+[connection signal="frame_changed" from="PlayerSprite" to="." method="_on_player_sprite_frame_changed"]

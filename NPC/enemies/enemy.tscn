@@ -1,15 +1,51 @@
 [gd_scene format=3 uid="uid://djoo4vhfos1uc"]
 
 [ext_resource type="Script" uid="uid://cwhkshaf22djp" path="res://NPC/enemies/enemy.gd" id="1_7frlh"]
-[ext_resource type="Texture2D" uid="uid://c0k077k07jh41" path="res://temp_resources/enemy.png" id="2_7frlh"]
+[ext_resource type="Texture2D" uid="uid://bpc08l0xqbnm5" path="res://NPC/enemies/bfenemysprite.png" id="2_7tyki"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyq5p"]
+atlas = ExtResource("2_7tyki")
+region = Rect2(0, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wx3hw"]
+atlas = ExtResource("2_7tyki")
+region = Rect2(256, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_down1"]
+atlas = ExtResource("2_7tyki")
+region = Rect2(512, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apv4e"]
+atlas = ExtResource("2_7tyki")
+region = Rect2(768, 0, 256, 384)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jso0p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyq5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wx3hw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_down1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apv4e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_or532"]
-radius = 27.0
+radius = 33.0
 height = 78.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pnrag"]
-radius = 24.0
-height = 70.0
+radius = 70.0
+height = 140.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=387328203]
 collision_layer = 8
@@ -17,10 +53,15 @@ motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_7frlh")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2082449073]
-texture = ExtResource("2_7frlh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=708650074]
+position = Vector2(6, 0)
+sprite_frames = SubResource("SpriteFrames_jso0p")
+autoplay = "default"
+frame = 1
+frame_progress = 0.32207242
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=198709017]
+position = Vector2(0, 135)
 shape = SubResource("CapsuleShape2D_or532")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1475682300]
@@ -35,10 +76,12 @@ wait_time = 0.15
 autostart = true
 
 [node name="CatchArea" type="Area2D" parent="." unique_id=1334024242]
+position = Vector2(0, 133)
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CatchArea" unique_id=405275277]
+position = Vector2(-1, 2)
 shape = SubResource("CapsuleShape2D_pnrag")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

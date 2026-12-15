@@ -7,7 +7,7 @@ extends Node
 @export var deceleration: float = 5000.0
 
 @onready var player: Player = get_parent()
-@onready var sprite: AnimatedSprite2D = $"../AnimatedSprite2D"
+@onready var sprite: AnimatedSprite2D = $"../PlayerSprite"
 #@onready var sprite: Sprite2D = $"../Sprite2D"
 @onready var stamina: PlayerStamina = $"../Stamina"
 var last_dir = "down"

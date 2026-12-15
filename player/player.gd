@@ -5,13 +5,17 @@ var facing_direction: Vector2 = Vector2.DOWN
 
 @onready var movement: Node = $Movement
 @onready var interaction: Node = $Interaction
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $PlayerSprite
 
 @onready var pointer_bubble: TextureRect = $pointerBubble
 
 
 func _ready() -> void:
 	hide_pointer()
+
+	if SaveManager.has_pending_position:
+		global_position = SaveManager.get_player_position()
+		SaveManager.has_pending_position = false
 
 
 func play_anim(anim_name: String) -> void:
@@ -68,3 +72,10 @@ func show_pointer() -> void:
 
 func hide_pointer() -> void:
 	pointer_bubble.hide()
+	
+func _on_player_sprite_frame_changed() -> void:
+	if animated_sprite_2d.animation.begins_with("walk") and animated_sprite_2d.frame in [0,2]:
+		_play_footstep()
+
+func _play_footstep():
+	FootstepSoundManager.play_footstep(global_position)
