@@ -185,12 +185,7 @@ func get_slot_lovemeter(slot: int) -> int:
 	return int(parsed.get("flags", {}).get("lovemeterstage", 0))
 
 #
-#func new_game() -> void:
-	#reset_data()
-#
-	#Inventory.clear()
-#
-	#if FileAccess.file_exists(SAVE_PATH):
-		#DirAccess.remove_absolute(
-			#ProjectSettings.globalize_path(SAVE_PATH)
-		#)
+func new_game() -> void:
+	reset_data()
+	has_pending_position = false
+	Inventory.clear()

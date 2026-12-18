@@ -74,6 +74,15 @@
 "scale": 1,
 "scene": ""
 },
+"Stab": {
+"export_overrides": {
+"image": "\"res://game_resources/portraits/bfstab.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "Thinking": {
 "export_overrides": {
 "image": "\"res://game_resources/portraits/bfthinking.png\""

@@ -1,10 +1,15 @@
 [gd_scene format=4 uid="uid://krkhxwq5hop8"]
 
+[ext_resource type="Script" uid="uid://dwm7c3evidu4" path="res://area_2/city_underground.gd" id="1_4tp8k"]
 [ext_resource type="Texture2D" uid="uid://vuca35nxm3d6" path="res://area_2/area2_tileset.png" id="1_wdbv2"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_725mp"]
 [ext_resource type="Texture2D" uid="uid://bt8uge7xt53n5" path="res://area_1/area15_furniture.png" id="2_ie68p"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_iwtxt"]
 [ext_resource type="Texture2D" uid="uid://qybdlrpw0a17" path="res://area_2/area24_furniture.png" id="3_725mp"]
+[ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="6_4j2cu"]
+[ext_resource type="PackedScene" uid="uid://bmfmhl3adu0ka" path="res://interaction/detection_spot.tscn" id="7_3a5h1"]
+[ext_resource type="Texture2D" uid="uid://b4caujb3rdoy0" path="res://area_2/mcsit.png" id="8_3a5h1"]
+[ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="10_y7ut6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ie68p"]
 texture = ExtResource("1_wdbv2")
@@ -45,6 +50,7 @@ texture_region_size = Vector2i(128, 128)
 0:3/size_in_atlas = Vector2i(3, 3)
 0:3/0 = 0
 0:3/0/texture_origin = Vector2i(0, 128)
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(38.4, -320, -192, 12.800003, -192, -320)
 3:4/size_in_atlas = Vector2i(3, 3)
 3:4/0 = 0
 3:4/0/texture_origin = Vector2i(0, 128)
@@ -142,6 +148,28 @@ texture_region_size = Vector2i(128, 128)
 tile_size = Vector2i(128, 128)
 sources/0 = SubResource("TileSetAtlasSource_725mp")
 sources/2 = SubResource("TileSetAtlasSource_exclu")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3a5h1"]
+texture = ExtResource("2_ie68p")
+texture_region_size = Vector2i(128, 128)
+11:8/size_in_atlas = Vector2i(2, 12)
+11:8/0 = 0
+11:8/0/texture_origin = Vector2i(0, 704)
+11:8/0/y_sort_origin = -64
+11:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-140.8, -64, 140.8, -64, 140.8, 64, -140.8, 64)
+13:8/size_in_atlas = Vector2i(1, 7)
+13:8/0 = 0
+13:8/0/texture_origin = Vector2i(0, 384)
+13:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+14:8/size_in_atlas = Vector2i(2, 6)
+14:8/0 = 0
+14:8/0/texture_origin = Vector2i(0, 320)
+14:8/0/y_sort_origin = -32
+14:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-140.8, -64, 140.8, -64, 140.8, 64, -140.8, 64)
+17:6/size_in_atlas = Vector2i(1, 2)
+17:6/0 = 0
+17:6/0/texture_origin = Vector2i(0, 64)
+17:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.799999, -64, 12.800003, -64, 12.800003, 38.4, -12.799999, 38.4)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4j2cu"]
 texture = ExtResource("3_725mp")
@@ -246,8 +274,147 @@ texture_region_size = Vector2i(128, 128)
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_4j2cu")
+sources/0 = SubResource("TileSetAtlasSource_3a5h1")
 
-[node name="Area22" type="Node2D" unique_id=1101768700]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4j2cu"]
+size = Vector2(281, 214)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_msdg2"]
+size = Vector2(3484, 214)
+
+[sub_resource type="Animation" id="Animation_4tp8k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ysort/Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2612, 28)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ysort/Player:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MCSit:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_y7ut6"]
+resource_name = "event_park"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ysort/Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(4189, -657), Vector2(4189, -885), Vector2(4189, -885), Vector2(4189, -657)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ysort/Player:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ysort/Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": ["idle_up"],
+"method": &"play_anim"
+}, {
+"args": ["walk_up"],
+"method": &"play_anim"
+}, {
+"args": ["idle_right"],
+"method": &"play_anim"
+}, {
+"args": ["walk_down"],
+"method": &"play_anim"
+}, {
+"args": ["idle_right"],
+"method": &"play_anim"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MCSit:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, false]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_umxqm"]
+_data = {
+&"RESET": SubResource("Animation_4tp8k"),
+&"event_park": SubResource("Animation_y7ut6")
+}
+
+[node name="City" type="Node2D" unique_id=1101768700]
+script = ExtResource("1_4tp8k")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1161467885]
 
@@ -265,8 +432,61 @@ y_sort_enabled = true
 
 [node name="Furniture" type="TileMapLayer" parent="Ysort" unique_id=272267721]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AADy//3/AQAJAAQAAAD5//3/AQAAAAsAAAAAAP3/AQAHAAsAAAAHAP3/AQAOAAsAAAAOAP3/AQAAAAsAAAAZANj/AQAAAAQAAAAoAAEAAQAUABMAAAAiAP//AQAPABcAAAAfAAIAAQAOABoAAAAhAPn/AQAPABQAAAAiAPz/AQARABgAAAAUAP//AQAQAAQAAADy/+D/AQAAAAsAAAD6/+H/AQAVAAYAAAABAOD/AQAOAAsAAAAJAOH/AQAVAAYAAAARAOD/AQAAABMAAAA=")
+tile_map_data = PackedByteArray("AADy//3/AQAJAAQAAAD5//3/AQAAAAsAAAAAAP3/AQAHAAsAAAAHAP3/AQAOAAsAAAAOAP3/AQAAAAsAAAAZANj/AQAAAAQAAAAoAAEAAQAUABMAAAAiAP//AQAPABcAAAAfAAIAAQAOABoAAAAhAPn/AQAPABQAAAAUAP//AQAQAAQAAADy/+D/AQAAAAsAAAD6/+H/AQAVAAYAAAABAOD/AQAOAAsAAAAJAOH/AQAVAAYAAAARAOD/AQAAABMAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="Furniture2" type="TileMapLayer" parent="Ysort" unique_id=1844373724]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AADy//r/AAANAAgAAADz//r/AAAOAAgAAAD0//j/AAALAAgAAAD2//j/AAANAAgAAAD3//j/AAAOAAgAAAD6//r/AAANAAgAAAD7//r/AAAOAAgAAAD8//n/AAALAAgAAAD+//n/AAANAAgAAAD///n/AAAOAAgAAAAAAPr/AAALAAgAAAACAPr/AAANAAgAAAADAPr/AAAOAAgAAAAEAPn/AAALAAgAAAAGAPn/AAANAAgAAAAHAPn/AAAOAAgAAAAHAPr/AAALAAgAAAAJAPr/AAANAAgAAAAKAPr/AAAOAAgAAAALAPn/AAALAAgAAAANAPn/AAANAAgAAAAOAPn/AAAOAAgAAAAOAPr/AAALAAgAAAAQAPr/AAANAAgAAAARAPr/AAAOAAgAAAARAPn/AAALAAgAAAATAPn/AAANAAgAAAAUAPn/AAAOAAgAAADx//b/AAANAAgAAAD1//X/AAAOAAgAAAD5//b/AAANAAgAAAD9//T/AAAOAAgAAAACAPb/AAANAAgAAAAFAPb/AAAOAAgAAAAJAPT/AAANAAgAAAAMAPX/AAAOAAgAAAARAPb/AAANAAgAAAASAPT/AAAOAAgAAAD1//r/AAANAAgAAAAKAP7/AAANAAgAAAADAPz/AAANAAgAAAD4//r/AAALAAgAAAAAAPL/AAARAAYAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="Key" type="TileMapLayer" parent="Ysort" unique_id=1398832681]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAhAPv/AQARABgAAAA=")
 tile_set = SubResource("TileSet_jso0p")
 
 [node name="Player" parent="Ysort" unique_id=1530642053 instance=ExtResource("2_iwtxt")]
-position = Vector2(-2036, 92)
+position = Vector2(-2612, 28)
+
+[node name="Detection" parent="." unique_id=1917196863 instance=ExtResource("7_3a5h1")]
+position = Vector2(-2601, -107)
+id = "try_to_leave"
+
+[node name="CollisionShape2D" parent="Detection" index="0" unique_id=434407247]
+position = Vector2(28.5, -171)
+shape = SubResource("RectangleShape2D_4j2cu")
+
+[node name="Detection2" parent="." unique_id=1363725999 instance=ExtResource("7_3a5h1")]
+position = Vector2(3247, -4169)
+id = "reached_cutscene_park"
+destroy_after_use = true
+
+[node name="CollisionShape2D" parent="Detection2" index="0" unique_id=434407247]
+position = Vector2(647, 3786)
+shape = SubResource("RectangleShape2D_msdg2")
+
+[node name="MCSit" type="TextureRect" parent="." unique_id=312428357]
+visible = false
+offset_left = 4129.0
+offset_top = -1043.0
+offset_right = 4234.0
+offset_bottom = -806.0
+texture = ExtResource("8_3a5h1")
+
+[node name="InteractSpot" parent="." unique_id=1871968309 instance=ExtResource("6_4j2cu")]
+position = Vector2(3070, -5103)
+id = "try_door"
+destroy_after_use = false
+
+[node name="SpawnDoor" parent="." unique_id=2007431299 instance=ExtResource("10_y7ut6")]
+position = Vector2(3069, -4934)
+monitoring = false
+monitorable = false
+door_id = 1
+target_door_id = 1
+
+[node name="CutscenePlayer" type="AnimationPlayer" parent="." unique_id=983745493]
+libraries/ = SubResource("AnimationLibrary_umxqm")
+
+[editable path="Detection"]
+[editable path="Detection2"]

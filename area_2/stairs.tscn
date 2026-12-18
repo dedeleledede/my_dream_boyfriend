@@ -1,9 +1,15 @@
 [gd_scene format=4 uid="uid://c511dxvyg7eyo"]
 
+[ext_resource type="Script" uid="uid://dglbqyy3pudtd" path="res://area_2/stairs.gd" id="1_bpq44"]
 [ext_resource type="Texture2D" uid="uid://vuca35nxm3d6" path="res://area_2/area2_tileset.png" id="1_ptlaf"]
 [ext_resource type="Texture2D" uid="uid://qybdlrpw0a17" path="res://area_2/area24_furniture.png" id="2_c1jcd"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_jahp5"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_sltf5"]
+[ext_resource type="Texture2D" uid="uid://bt8uge7xt53n5" path="res://area_1/area15_furniture.png" id="5_lbedo"]
+[ext_resource type="FontFile" uid="uid://rql3usnjwjvy" path="res://game_resources/font/PixelifySans-Bold.ttf" id="6_0n42j"]
+[ext_resource type="PackedScene" uid="uid://bmfmhl3adu0ka" path="res://interaction/detection_spot.tscn" id="7_0n42j"]
+[ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="8_ygoo0"]
+[ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="10_um86o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jmngp"]
 texture = ExtResource("1_ptlaf")
@@ -82,13 +88,39 @@ texture_region_size = Vector2i(128, 128)
 2:0/0 = 0
 2:0/0/texture_origin = Vector2i(0, 64)
 2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+20:4/size_in_atlas = Vector2i(1, 2)
+20:4/0 = 0
+20:4/0/texture_origin = Vector2i(0, 64)
+20:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_um86o"]
+texture = ExtResource("5_lbedo")
+texture_region_size = Vector2i(128, 128)
+12:0/size_in_atlas = Vector2i(2, 4)
+12:0/0 = 0
+12:0/0/texture_origin = Vector2i(32, 64)
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-89.6, 12.800003, -64, 140.8, 38.4, 140.8, 64, 12.800003)
 
 [sub_resource type="TileSet" id="TileSet_jso0p"]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_jahp5")
+sources/1 = SubResource("TileSetAtlasSource_um86o")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygoo0"]
+size = Vector2(379, 214)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbedo"]
+size = Vector2(378, 214)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_um86o"]
+size = Vector2(126, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uud0s"]
+size = Vector2(192, 64)
 
 [node name="Area21" type="Node2D" unique_id=1101768700]
+script = ExtResource("1_bpq44")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1161467885]
 
@@ -103,28 +135,149 @@ script = ExtResource("2_jahp5")
 tile_map_data = PackedByteArray("AAAAAP7/AAAEAAAAAAA=")
 tile_set = SubResource("TileSet_jso0p")
 
-[node name="FlowerPuzzle" type="Node2D" parent="." unique_id=525793388]
-
-[node name="3Flowers" type="TileMapLayer" parent="FlowerPuzzle" unique_id=361475013]
-visible = false
-tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAAACAP3/AAABAAAAAAAGAP3/AAACAAAAAAAAAPr/AAADAAAAAAA=")
-tile_set = SubResource("TileSet_jso0p")
-
-[node name="ManyFlowers" type="TileMapLayer" parent="FlowerPuzzle" unique_id=2063320004]
-visible = false
-tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAAAAAPr/AAADAAAAAAACAP3/AAABAAAAAAAFAP7/AAACAAAAAAACAAAAAAACAAAAAAADAAIAAAACAAAAAAAFAAIAAAACAAAAAAAFAAAAAAACAAAAAAADAAAAAAACAAAAAAAEAP7/AAACAAAAAAADAP7/AAACAAAAAAAGAAEAAAACAAAAAAA=")
-tile_set = SubResource("TileSet_jso0p")
-
-[node name="2Flowers" type="TileMapLayer" parent="FlowerPuzzle" unique_id=834937751]
-visible = false
-tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAAAAAPr/AAADAAAAAAACAP3/AAABAAAAAAA=")
-tile_set = SubResource("TileSet_jso0p")
-
 [node name="RulesPuzzle" type="Node2D" parent="." unique_id=1732212477]
 
-[node name="Base" type="TileMapLayer" parent="RulesPuzzle" unique_id=568290757]
+[node name="Note" type="TileMapLayer" parent="RulesPuzzle" unique_id=568290757]
 tile_map_data = PackedByteArray("AAAAAPr/AAADAAAAAAAAAPv/AAADAAEAAAA=")
 tile_set = SubResource("TileSet_jso0p")
 
-[node name="Player" parent="." unique_id=1530642053 instance=ExtResource("2_sltf5")]
-position = Vector2(122, 267)
+[node name="Base" type="TileMapLayer" parent="RulesPuzzle" unique_id=563938358]
+visible = false
+tile_map_data = PackedByteArray("AAAAAPr/AAADAAAAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="Ysort" type="Node2D" parent="." unique_id=2111553842]
+y_sort_enabled = true
+
+[node name="BlockUp" type="TileMapLayer" parent="Ysort" unique_id=873678596]
+visible = false
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD8//3/AAAUAAQAAAD9//3/AAAUAAQAAAD+//3/AAAUAAQAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="Distractions1" type="TileMapLayer" parent="Ysort" unique_id=2012273894]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD8//3/AAAUAAQAAAD9//3/AAAUAAQAAAD+//3/AAAUAAQAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="Distractions2" type="TileMapLayer" parent="Ysort" unique_id=2119914748]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAAACAP3/AAACAAAAAAAGAPz/AQAMAAAAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="FlowerPuzzle" type="Node2D" parent="Ysort" unique_id=525793388]
+y_sort_enabled = true
+
+[node name="3Flowers" type="TileMapLayer" parent="Ysort/FlowerPuzzle" unique_id=361475013]
+visible = false
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAAACAP3/AAABAAAAAAAGAP3/AAACAAAAAAAAAPr/AAADAAAAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="ManyFlowers" type="TileMapLayer" parent="Ysort/FlowerPuzzle" unique_id=2063320004]
+visible = false
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAAAAAPr/AAADAAAAAAACAP3/AAABAAAAAAAFAP7/AAAUAAQAAAACAAAAAAAUAAQAAAADAAIAAAACAAAAAAAFAAIAAAAUAAQAAAAFAAAAAAAUAAQAAAADAAAAAAAUAAQAAAAEAP7/AAAUAAQAAAADAP7/AAAUAAQAAAAGAAEAAAAUAAQAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="2Flowers" type="TileMapLayer" parent="Ysort/FlowerPuzzle" unique_id=834937751]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAAAAAPr/AAADAAAAAAACAP3/AAABAAAAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="Player" parent="Ysort" unique_id=1530642053 instance=ExtResource("2_sltf5")]
+position = Vector2(122, 199)
+
+[node name="FloorNumber" type="Label" parent="." unique_id=556466764]
+offset_left = 80.0
+offset_top = -723.0
+offset_right = 174.0
+offset_bottom = -684.0
+theme_override_colors/font_color = Color(0.05490196, 0.023529412, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("6_0n42j")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+
+[node name="GoingUp" parent="." unique_id=1917196863 instance=ExtResource("7_0n42j")]
+position = Vector2(-219, -660)
+id = "up"
+
+[node name="CollisionShape2D" parent="GoingUp" index="0" unique_id=434407247]
+position = Vector2(-101.5, 0)
+shape = SubResource("RectangleShape2D_ygoo0")
+
+[node name="GoingDown" parent="." unique_id=611852242 instance=ExtResource("7_0n42j")]
+position = Vector2(450, -662)
+id = "down"
+
+[node name="CollisionShape2D" parent="GoingDown" index="0" unique_id=434407247]
+position = Vector2(124, 0)
+shape = SubResource("RectangleShape2D_lbedo")
+
+[node name="Start" type="Marker2D" parent="." unique_id=1758789281]
+position = Vector2(124, 215)
+
+[node name="Instruction" parent="." unique_id=1871968309 instance=ExtResource("8_ygoo0")]
+visible = false
+position = Vector2(127, -434)
+id = "instruction"
+enabled = false
+destroy_after_use = false
+
+[node name="InstructionFlowers" parent="." unique_id=2128576164 instance=ExtResource("8_ygoo0")]
+visible = false
+position = Vector2(127, -434)
+id = "instruction_flowers"
+enabled = false
+destroy_after_use = false
+
+[node name="BlueFlower" parent="." unique_id=978127726 instance=ExtResource("8_ygoo0")]
+visible = false
+position = Vector2(-66, -339)
+id = "flower_blue"
+enabled = false
+destroy_after_use = false
+
+[node name="RedFlower" parent="." unique_id=1472505182 instance=ExtResource("8_ygoo0")]
+visible = false
+position = Vector2(322, -339)
+id = "flower_red"
+enabled = false
+destroy_after_use = false
+
+[node name="WhiteFlower" parent="." unique_id=2133630270 instance=ExtResource("8_ygoo0")]
+position = Vector2(834, -339)
+id = "flower_white"
+enabled = false
+destroy_after_use = false
+
+[node name="WhiteFlowerAlt" parent="." unique_id=208719952 instance=ExtResource("8_ygoo0")]
+visible = false
+position = Vector2(465, 299)
+id = "flower_white"
+enabled = false
+destroy_after_use = false
+
+[node name="CollisionShape2D" parent="WhiteFlowerAlt" index="0" unique_id=1801581055]
+position = Vector2(-12, 0)
+shape = SubResource("RectangleShape2D_um86o")
+
+[node name="Travel" parent="." unique_id=2099846491 instance=ExtResource("10_um86o")]
+position = Vector2(121, 343)
+dest_scene = "uid://duwvy2old8jok"
+door_id = 1
+target_door_id = 3
+enter_direction = 1
+
+[node name="CollisionShape2D" parent="Travel" index="0" unique_id=434407247]
+position = Vector2(8, 75)
+shape = SubResource("RectangleShape2D_uud0s")
+
+[node name="SpawnPoint" parent="Travel" index="1" unique_id=949411097]
+position = Vector2(9, -26)
+
+[editable path="GoingUp"]
+[editable path="GoingDown"]
+[editable path="WhiteFlowerAlt"]
+[editable path="Travel"]

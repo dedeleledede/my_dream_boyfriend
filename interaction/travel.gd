@@ -25,6 +25,8 @@ var travel_started: bool = false
 func _ready() -> void:
 	if not SceneManager.consume_arrival(door_id):
 		return
+		
+	var tree := get_tree() #cacheing to avoid an error
 
 	arrived_here = true
 	arrival_locked = true
@@ -45,13 +47,13 @@ func _ready() -> void:
 	player.face_direction(
 		SceneManager.previous_facing_direction
 	)
-
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+	
+	await tree.physics_frame
+	await tree.physics_frame
 
 	set_deferred("monitoring", active)
 
-	await get_tree().physics_frame
+	await tree.physics_frame
 
 	if not active or not overlaps_body(player):
 		arrival_locked = false

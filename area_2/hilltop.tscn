@@ -1,11 +1,14 @@
 [gd_scene format=4 uid="uid://bwcxgfaner2ve"]
 
+[ext_resource type="Script" uid="uid://cr26ph7gqki7e" path="res://area_2/hilltop.gd" id="1_6ssi4"]
 [ext_resource type="Texture2D" uid="uid://cs7ism1cnrp7o" path="res://area_2/clouds.png" id="1_g2k64"]
 [ext_resource type="Texture2D" uid="uid://vuca35nxm3d6" path="res://area_2/area2_tileset.png" id="1_n14ht"]
 [ext_resource type="Texture2D" uid="uid://bt8uge7xt53n5" path="res://area_1/area15_furniture.png" id="2_i6myy"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_icknl"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_t005i"]
 [ext_resource type="Texture2D" uid="uid://qybdlrpw0a17" path="res://area_2/area24_furniture.png" id="4_t005i"]
+[ext_resource type="PackedScene" uid="uid://bmfmhl3adu0ka" path="res://interaction/detection_spot.tscn" id="8_lnt3d"]
+[ext_resource type="Texture2D" uid="uid://b4caujb3rdoy0" path="res://area_2/mcsit.png" id="9_lnt3d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnt3d"]
 texture = ExtResource("1_g2k64")
@@ -100,17 +103,153 @@ texture_region_size = Vector2i(128, 128)
 16:4/0 = 0
 16:4/0/texture_origin = Vector2i(0, 192)
 16:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.4, -64, 38.4, -64, 38.4, 12.800003, -38.4, 12.800003)
-10:20/size_in_atlas = Vector2i(4, 2)
-10:20/0 = 0
-10:20/0/texture_origin = Vector2i(0, 64)
-10:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-140.8, -64, 140.8, -64, 140.8, 12.800003, -140.8, 12.800003)
+10:19/size_in_atlas = Vector2i(4, 3)
+10:19/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_jso0p"]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_6ssi4")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xy64n"]
+size = Vector2(1312, 214)
+
+[sub_resource type="Animation" id="Animation_xy64n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MCSit:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ysort/Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(330, 1837)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ysort/Player:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_syo78"]
+resource_name = "cutscene_lovemeter2"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MCSit:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ysort/Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 2.5000002, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(325, -4118), Vector2(325, -4118), Vector2(325, -4352), Vector2(325, -4352), Vector2(270, -4352), Vector2(270, -4519)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ysort/Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.0333333, 2, 2.5000002, 3.0000002, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["idle_up"],
+"method": &"play_anim"
+}, {
+"args": ["walk_up"],
+"method": &"play_anim"
+}, {
+"args": ["idle_up"],
+"method": &"play_anim"
+}, {
+"args": ["walk_left"],
+"method": &"play_anim"
+}, {
+"args": ["walk_up"],
+"method": &"play_anim"
+}, {
+"args": ["idle_up"],
+"method": &"play_anim"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ysort/Player:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_52ekw"]
+_data = {
+&"RESET": SubResource("Animation_xy64n"),
+&"cutscene_lovemeter2": SubResource("Animation_syo78")
+}
+
 [node name="Area23" type="Node2D" unique_id=1101768700]
+script = ExtResource("1_6ssi4")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1161467885]
 
@@ -136,9 +275,31 @@ y_sort_enabled = true
 
 [node name="Furniture" type="TileMapLayer" parent="Ysort" unique_id=535361674]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAD///v/AAASAAAAAAAFAOr/AAAQAAQAAAAFABAAAAAQAAAAAAACANz/AAAKABQAAAA=")
+tile_map_data = PackedByteArray("AAD///v/AAASAAAAAAAFAOr/AAAQAAQAAAAFABAAAAAQAAAAAAACANz/AAAKABMAAAA=")
 tile_set = SubResource("TileSet_jso0p")
 
 [node name="Player" parent="Ysort" unique_id=1530642053 instance=ExtResource("2_icknl")]
 y_sort_enabled = true
 position = Vector2(330, 1837)
+
+[node name="Detection" parent="." unique_id=1917196863 instance=ExtResource("8_lnt3d")]
+position = Vector2(331, -4169)
+id = "reached_cutscene_lv2"
+destroy_after_use = true
+
+[node name="CollisionShape2D" parent="Detection" index="0" unique_id=434407247]
+position = Vector2(0, 75)
+shape = SubResource("RectangleShape2D_xy64n")
+
+[node name="CutscenePlayer" type="AnimationPlayer" parent="." unique_id=213483606]
+libraries/ = SubResource("AnimationLibrary_52ekw")
+
+[node name="MCSit" type="TextureRect" parent="." unique_id=2035483187]
+visible = false
+offset_left = 223.0
+offset_top = -4634.0
+offset_right = 328.0
+offset_bottom = -4397.0
+texture = ExtResource("9_lnt3d")
+
+[editable path="Detection"]

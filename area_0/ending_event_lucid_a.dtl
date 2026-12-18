@@ -1,0 +1,21 @@
+join mc (Sad) left
+(Agh...)
+(Please be a dream.)
+leave mc
+[background arg="#0e061cff" fade="1.0" wait="true"]
+I face the knife towards myself,
+And I drive it in.
+The knife pierces my chest, blood runs down the blade freely.
+join mc (Stab) left
+(Just as I thought... it doesn't hurt after all...)
+[clear time="1.0" background="false"]
+join boyfriend right
+boyfriend (Sad): L-Little love?
+boyfriend: Oh nonono no!
+boyfriend: What are you doing?
+With enough blood lost, my body  fell back into the ground.
+His words sounded as if coming from underwater.
+update boyfriend center
+boyfriend: Oh god...
+boyfriend (Thinking): You found the knife again didn't you?
+boyfriend (Sad): And here I thought I hid it well this time...

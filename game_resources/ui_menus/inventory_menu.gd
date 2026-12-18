@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var description = %Description
 
 func _ready() -> void:
+	Game.set_world(Game.World.AWAKE)
 	%Inspection.hide()
 	%Reminder.hide()
 

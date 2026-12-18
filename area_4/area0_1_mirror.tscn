@@ -1,10 +1,14 @@
 [gd_scene format=4 uid="uid://dednr42o5irt5"]
 
+[ext_resource type="Script" uid="uid://bp7dkbshmsbxl" path="res://area_4/area_0_1_mirror.gd" id="1_i6v7i"]
 [ext_resource type="Texture2D" uid="uid://bqe5qy62ydfvk" path="res://area_0/area0_tileset.png" id="2_uqbrm"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="3_46sdv"]
 [ext_resource type="Texture2D" uid="uid://b8y13a6p6ggkb" path="res://area_0/area0_furniture.png" id="4_qnxw6"]
+[ext_resource type="Texture2D" uid="uid://cugcbkavkruty" path="res://area_4/cakeIngame.png" id="5_ug7vt"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="6_03lia"]
-[ext_resource type="Texture2D" uid="uid://c3ka2xrvo8iyh" path="res://area_0/tableset.png" id="8_bkpn0"]
+[ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="6_i6v7i"]
+[ext_resource type="PackedScene" uid="uid://bmfmhl3adu0ka" path="res://interaction/detection_spot.tscn" id="7_tdi7g"]
+[ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="8_xdrju"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ngr50"]
 resource_name = "tile0"
@@ -134,7 +138,11 @@ tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_qcjm2")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6v7i"]
+size = Vector2(294, 204)
+
 [node name="Area01" type="Node2D" unique_id=1226408319]
+script = ExtResource("1_i6v7i")
 
 [node name="Base" type="Node2D" parent="." unique_id=1124490402]
 
@@ -159,12 +167,47 @@ tile_set = SubResource("TileSet_jso0p")
 position = Vector2(400, 200)
 
 [node name="TableSet" type="TextureRect" parent="." unique_id=120518588]
-visible = false
-offset_left = 640.0
-offset_top = 256.0
-offset_right = 1024.0
-offset_bottom = 768.0
-texture = ExtResource("8_bkpn0")
+offset_left = 742.0
+offset_top = 448.0
+offset_right = 877.0
+offset_bottom = 573.0
+texture = ExtResource("5_ug7vt")
 
 [node name="NightModule" type="CanvasModulate" parent="." unique_id=11141726]
 color = Color(0.325335, 0.26981834, 0.45188498, 1)
+
+[node name="Travel" parent="." unique_id=1917196863 instance=ExtResource("6_i6v7i")]
+position = Vector2(495, 1150)
+dest_scene = "uid://bwimaa7ntlvtp"
+door_id = 1
+target_door_id = 2
+enter_direction = 2
+
+[node name="SpawnPoint" parent="." unique_id=165340311 instance=ExtResource("6_i6v7i")]
+position = Vector2(389, 252)
+monitoring = false
+monitorable = false
+door_id = 2
+enter_direction = 2
+
+[node name="Detection" parent="." unique_id=1746192713 instance=ExtResource("7_tdi7g")]
+position = Vector2(242, 253)
+id = "try_to_leave"
+
+[node name="InteractSpot" parent="." unique_id=1871968309 instance=ExtResource("8_xdrju")]
+position = Vector2(1323, 762)
+id = "try_to_balcony"
+destroy_after_use = false
+
+[node name="CakeInteract" parent="." unique_id=727750069 instance=ExtResource("8_xdrju")]
+position = Vector2(810, 539)
+id = "take_cake"
+
+[node name="CollisionShape2D" parent="CakeInteract" index="0" unique_id=1801581055]
+shape = SubResource("RectangleShape2D_i6v7i")
+
+[node name="CandleInteract" parent="." unique_id=1449194056 instance=ExtResource("8_xdrju")]
+position = Vector2(886, 19)
+id = "take_candles"
+
+[editable path="CakeInteract"]

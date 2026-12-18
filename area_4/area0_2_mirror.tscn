@@ -1,9 +1,12 @@
 [gd_scene format=4 uid="uid://bwimaa7ntlvtp"]
 
+[ext_resource type="Script" uid="uid://d3ypmwo5a1q0i" path="res://area_4/area_0_2_mirror.gd" id="1_ly4uh"]
 [ext_resource type="Texture2D" uid="uid://bqe5qy62ydfvk" path="res://area_0/area0_tileset.png" id="1_yvm7c"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_agt4u"]
 [ext_resource type="Texture2D" uid="uid://b8y13a6p6ggkb" path="res://area_0/area0_furniture.png" id="3_0a45m"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="4_ly4uh"]
+[ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="5_agt4u"]
+[ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="6_0a45m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8jqk"]
 resource_name = "tile0"
@@ -133,6 +136,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_w5tow")
 
 [node name="Area02" type="Node2D" unique_id=1611793265]
+script = ExtResource("1_ly4uh")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1067677055]
 
@@ -150,7 +154,19 @@ tile_map_data = PackedByteArray("AAAWAPv/AAADAA0AAAAAAAAAAAAGAAwAAAD///7/AAAFAAo
 tile_set = SubResource("TileSet_m4x2o")
 
 [node name="Player" parent="." unique_id=1530642053 instance=ExtResource("4_ly4uh")]
-position = Vector2(353, 90)
+position = Vector2(-35, 322)
 
 [node name="NightModule" type="CanvasModulate" parent="." unique_id=1813325200]
 color = Color(0.325335, 0.26981834, 0.45188498, 1)
+
+[node name="Travel2" parent="." unique_id=1384860211 instance=ExtResource("5_agt4u")]
+position = Vector2(786, 254)
+dest_scene = "uid://dednr42o5irt5"
+door_id = 2
+target_door_id = 1
+enter_direction = 3
+
+[node name="TryLeave" parent="." unique_id=1871968309 instance=ExtResource("6_0a45m")]
+position = Vector2(-170, 388)
+id = "try_to_leave"
+destroy_after_use = false

@@ -16,10 +16,8 @@ inspection_image = ExtResource("1_bvkc6")
 inspection_text = "Lately I've been having weird dreams, [...] followed me [...] I need to visit [...] This can't be normal.
 
 Note to [...]:
-[...] once.
-[...] bottom seats.
-Wait.
-Knock twice.
-[...] outside.
+- [...] 1, 4, 3
+- Wait.
+
 "
 metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

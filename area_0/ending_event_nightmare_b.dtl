@@ -1,0 +1,17 @@
+join boyfriend right
+join mc left
+boyfriend (Happy): Welcome home!
+boyfriend (Neutral): Little love, you look so tired-
+boyfriend (Stab): Gh-
+mc (Scared): W-What's wrong??
+mc: Is that... Blood? Oh my god...!
+boyfriend: No... No no no. Not at all... Please don't mind me.
+boyfriend: I'm sorry. I keep getting worse at this...
+mc: ...? At what?
+mc (Sad): We should go see a doctor...
+boyfriend: ...
+boyfriend: Yes... Of course.
+leave --All--
+[clear time="1.0"]
+[background arg="#0e061cff" fade="1.0" wait="true"]
+Ending - Nightmare

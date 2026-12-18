@@ -1,9 +1,11 @@
 [gd_scene format=4 uid="uid://eroqgu6a71rr"]
 
 [ext_resource type="Texture2D" uid="uid://dn7d4gyaierbm" path="res://area_1/area1_tileset.png" id="1_byi2a"]
+[ext_resource type="Script" uid="uid://dvou3skbj56ty" path="res://area_1/corridor_grass.gd" id="1_qf3w6"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_cjd1w"]
 [ext_resource type="Texture2D" uid="uid://bt8uge7xt53n5" path="res://area_1/area15_furniture.png" id="3_7sn4h"]
 [ext_resource type="Texture2D" uid="uid://cvawwbhgfc73r" path="res://area_1/birch background.png" id="3_cjd1w"]
+[ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="5_ajhig"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cjd1w"]
 texture = ExtResource("3_cjd1w")
@@ -127,6 +129,7 @@ fill_from = Vector2(0.52136755, 0.51282054)
 fill_to = Vector2(0.8333333, 0.12820514)
 
 [node name="Area12" type="Node2D" unique_id=611436518]
+script = ExtResource("1_qf3w6")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1796895914]
 
@@ -209,3 +212,8 @@ texture = SubResource("GradientTexture2D_7sn4h")
 position = Vector2(-6148.9995, -345)
 scale = Vector2(4.875, 4.8750005)
 texture = SubResource("GradientTexture2D_ajhig")
+
+[node name="InteractSpot" parent="." unique_id=1871968309 instance=ExtResource("5_ajhig")]
+position = Vector2(-6147, -237)
+id = "go_to_office"
+destroy_after_use = false

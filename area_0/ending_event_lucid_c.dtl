@@ -1,0 +1,77 @@
+[background arg="res://game_resources/cgs/ending_lucid1.png" fade="0.0"]
+My eyes couldn't believe the massive form they were staring at.
+The whole city was covered in the same black substance I saw in my dreams.
+boyfriend: Good morning little love.
+Whatever that thing was, it spoke to me.
+boyfriend: That's a rather crude way of waking yourself up, is it not?
+boyfriend: Please stop doing that.
+mc: Y-You are...
+boyfriend: ...Your boyfriend, of course.
+boyfriend: Does it really matter... that I look like this? if I love you?
+boyfriend: It's so painful when you look at me that way.
+boyfriend: Why do you hate me so much?
+mc: H-Have I been here before? Why can't I remember anything?
+mc: What have you done to everyone else?
+boyfriend: Ah well, those nasty things you share a species with...
+boyfriend: You are so perfect... but them?
+boyfriend: ...Why do you care anyways?
+boyfriend: They were so evil to you.
+boyfriend: They made you want to disappear.
+boyfriend: I hate them.
+mc: ...
+boyfriend: Oh... please don't look at me this way.
+boyfriend: Very well then...
+boyfriend: They are sleeping, just like you were.
+boyfriend: Didn't kill them. Promise.
+boyfriend: That is one thing I really admire in you, little love.
+boyfriend: Even after everything... you don't hate them do you?
+boyfriend: Althought, I don't fully understand it.
+boyfriend: Must be another one of those human things, right?
+mc: ...Why...?
+boyfriend: Why?
+boyfriend: Little love, you are my soulmate.
+boyfriend: I've travelled the whole galaxy looking for you.
+boyfriend: From dream to dream...
+boyfriend: Until I found you.
+boyfriend: I just don't understand... Aren't soulmates supposed to love each other?
+boyfriend: It doesn't seem like you love me yet.
+mc: How do you expect me to love you?? look at what you did- at what you are doing!
+boyfriend: ...?
+boyfriend: I'm creating our perfect world.
+boyfriend: Just us two.
+boyfriend: You don't like it?
+mc: Of course not!
+mc: I don't- I didn't even had a say in all of this!
+mc: What makes you think I'm all good with this?
+mc: You messed up my head, erased all my memories...
+mc: I don't even know who you are! It's not fair!
+mc: You want me to love you but I don't even know who you are!
+mc: What am I supposed to love?
+boyfriend: Oh little love...
+boyfriend: Don't be so mean.
+boyfriend: You should be thankful. I cleaned your head of all those painful memories.
+boyfriend: Why would you need them?
+boyfriend: Don't you see...? I'm everything you need.
+boyfriend: You don't need any of these dirty animals. Just me.
+boyfriend: You know who I am.
+boyfriend: You just don't like it do you?
+boyfriend: It's okay, hush now.
+boyfriend: You will love me someday.
+boyfriend: Because you are my soulmate.
+boyfriend: You have no other choice.
+boyfriend: Now please... go back to bed.
+boyfriend: Let's go back to our happy life.
+[background arg="res://game_resources/cgs/ending_lucid2.png" fade="0.0"]
+[wait time="0.5" hide_text="false"]
+[background arg="res://game_resources/cgs/ending_lucid3.png" fade="0.0"]
+[wait time="0.5" hide_text="false"]
+[background arg="res://game_resources/cgs/ending_lucid4.png" fade="0.0"]
+boyfriend: ...
+boyfriend: I can't understand you at all...
+boyfriend: Is our love impossible?
+boyfriend: I am sorry.
+boyfriend: But I don't want to be alone anymore...
+[background arg="#0e061cff" fade="1.0" wait="true"]
+boyfriend: Please let me be a little selfish.
+[clear time="1.0" background="false"]
+Ending - Lucid

@@ -14,9 +14,7 @@ inspection_image = ExtResource("2_2fmg6")
 inspection_text = "Samantha, you need to remember how to take the train by yourself. You can't be a burden forever. 
 
 To go home:
-Knock on the door three times.
-Sit down on the top seats.
-Wait.
-Go outside.
+- Knock on these doors: 2, 1, 2 (from left to right)
+- Wait
 "
 metadata/_custom_type_script = "uid://ccmxaag5tt7mg"

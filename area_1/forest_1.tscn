@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_2ckj5"]
 [ext_resource type="Texture2D" uid="uid://bt8uge7xt53n5" path="res://area_1/area15_furniture.png" id="2_2214l"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_wltfa"]
+[ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="5_xlg2q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2214l"]
 texture = ExtResource("1_aa5yl")
@@ -104,6 +105,9 @@ tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_xlg2q")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tltlb"]
+size = Vector2(2296, 68)
+
 [node name="Area11" type="Node2D" unique_id=70026176]
 
 [node name="Base" type="Node2D" parent="." unique_id=258381135]
@@ -130,3 +134,18 @@ tile_set = SubResource("TileSet_iivr6")
 [node name="NightModule" type="CanvasModulate" parent="." unique_id=462152583]
 visible = false
 color = Color(0.325335, 0.26981834, 0.45188498, 1)
+
+[node name="Travel" parent="." unique_id=1917196863 instance=ExtResource("5_xlg2q")]
+position = Vector2(3, -4372)
+dest_scene = "uid://d21n0p0ivwvul"
+door_id = 1
+target_door_id = 1
+
+[node name="CollisionShape2D" parent="Travel" index="0" unique_id=434407247]
+position = Vector2(0, -72)
+shape = SubResource("RectangleShape2D_tltlb")
+
+[node name="SpawnPoint" parent="Travel" index="1" unique_id=949411097]
+position = Vector2(124, 14)
+
+[editable path="Travel"]

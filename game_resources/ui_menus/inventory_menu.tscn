@@ -10,11 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://btr1u2djj8qds" path="res://items/note_dirty_inspect.png" id="8_o64um"]
 [ext_resource type="Texture2D" uid="uid://tavct1ikvvgi" path="res://ui_resources/dialogueboxc.png" id="8_rcvct"]
 
-[sub_resource type="Gradient" id="Gradient_3xfja"]
+[sub_resource type="Gradient" id="Gradient_o64um"]
 colors = PackedColorArray(0.05490196, 0.023529412, 0.10980392, 0.6627451, 0.1882353, 0.08235294, 0.36078432, 0.59607846)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jso0p"]
-gradient = SubResource("Gradient_3xfja")
+gradient = SubResource("Gradient_o64um")
 fill_from = Vector2(0.47008547, 1)
 fill_to = Vector2(0.48290598, 0)
 
@@ -178,7 +178,6 @@ layout_mode = 2
 
 [node name="Inspection" type="Control" parent="." unique_id=425816539]
 unique_name_in_owner = true
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -242,7 +241,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.9882353, 1, 0.9764706, 1)
 theme_override_constants/line_spacing = 6
 theme_override_fonts/font = ExtResource("4_328dd")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 28
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur accumsan ipsum quis mi fermentum, id ornare ipsum rhoncus. Integer nisi sem, interdum id hendrerit eget, lobortis a magna."
 horizontal_alignment = 1
 autowrap_mode = 3

@@ -10,6 +10,23 @@ extends Node
 @onready var UI_new_game := _sound(preload("res://audio/sfx/new_game.ogg"), "SFX")
 @onready var UI_select := _sound(preload("res://audio/sfx/select.ogg"), "SFX")
 
+@onready var SFX_phone_ring := _sound(preload("res://audio/sfx/phonering.ogg"), "SFX")
+@onready var SFX_door_open := _sound(preload("res://audio/sfx/DoorOpen.wav"), "SFX")
+
+@onready var Ambience_train := _sound(preload("res://audio/ambience/ambienceTrainInterior.ogg"), "SFX")
+
+@onready var Music_Moments = _sound(preload("res://audio/music/WAV_Moments.wav"), "Music")
+@onready var Music_Moments_Distorted = _sound(preload("res://audio/music/WAV_Moments_Distorted.ogg"), "Music")
+@onready var Music_By_your_side = _sound(preload("res://audio/music/WAV_By_your_side.wav"), "Music")
+@onready var Music_Stay_With_Me = _sound(preload("res://audio/music/WAV_Stay_With_Me.wav"), "Music")
+@onready var Music_Who_Are_You = _sound(preload("res://audio/music/WAV_Who_Are_You.wav"), "Music")
+@onready var Music_You_Are_Perfect = _sound(preload("res://audio/music/WAV_You_Are_Perfect.wav"), "Music")
+@onready var Music_Long_Ago = _sound(preload("res://audio/music/WAV_Long_Ago.wav"), "Music")
+@onready var Music_Dissociation = _sound(preload("res://audio/music/WAV_Dissociation.wav"), "Music")
+@onready var Music_HappyBDay = _sound(preload("res://audio/music/happybirthday.ogg"), "Music")
+@onready var Music_Go_Down = _sound(preload("res://audio/music/Go Down.ogg"), "Music")
+@onready var Music_Cthonic_Cathedral = _sound(preload("res://audio/music/Cthonic Cathedral.ogg"), "Music")
+
 #for simplicity, stingers are in sfx
 #and ui in sfx
 #example:
@@ -33,6 +50,10 @@ func _sound(stream: AudioStream, track_types: StringName) -> AudioStreamPlayer:
 
 func set_volume(track_type: StringName, value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(track_type), linear_to_db(value))
+
+func stop_audio() -> void:
+	for audio in get_children():
+		fade_out(audio)
 
 func fade_in(audio_player: AudioStreamPlayer, time := 1.0) -> void:
 	audio_player.volume_db = -60.0

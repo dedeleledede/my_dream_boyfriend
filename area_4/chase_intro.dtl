@@ -1,0 +1,32 @@
+[background arg="#0e061cff" fade="0.0"]
+I was about to take a turn, when my eyes landed on something already waiting for me there.
+[background arg="res://game_resources/cgs/enemy1.png" fade="1.0"]
+
+unknow: My darling.
+unknow: There you are.
+unknow: I was looking for you.
+
+mc: Um...
+
+unknow: ...
+unknow: Is something wrong, darling?
+
+
+mc: ...
+mc: He doesn't call me that.
+mc: 'Darling'? Really?
+
+unknow: ...
+[background arg="res://game_resources/cgs/enemy2.png" fade="2.0" wait="true"]
+unknow: Annoying.
+unknow: Why are you still here?
+unknow: Like a disgusting cockroach, you crawl into places you weren't invited in.
+unknow: They are all looking at you.
+unknow: They all think you are nothing but a bother.
+unknow: They all think you don't belong there.
+
+mc: ...Maybe.
+mc: But even so, I'm still here.
+
+unknow: Ahaha...
+unknow: You sure are.

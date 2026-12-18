@@ -9,7 +9,6 @@ const CONFIRM_POPUP = preload("res://game_resources/confirm_popup.tscn")
 
 
 func _ready() -> void:
-	%Inventory.disabled = not Game.can_open_inventory()
 	lovemeter_gauge.value = Game.flags.get("lovemeterstage")
 	default_focus.grab_focus()
 	pass # Replace with function body.

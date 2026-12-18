@@ -7,29 +7,48 @@ var pause_menu: Node = null
 
 #var DEFAULT_FLAGS := {
 	#"boyfriend_talk_index": 0,
-	#"lovemeterstage": 0,
-	#"home_stage": 1,
+	#"lovemeterstage": 1,
+	#"home_stage": 1,  #home state is divided by stages to progress
 	#"bf_dialogue_available": false,
 	#"home_event1_1": false,
 	#"home_event1_2": true, #setting it to true first to lock it until requirements are met 
 	#"home_event1_3": true, #notice how subsequential events in the same area are locked
-	#"home_event2": false,
-	#"home_event3": false,
+	#"home_event2_1": false,
+	#"home_event2_2": false,
+	#"home_event3_1": false,
+	#"home_event3_2": false,
+	#"home_event4_1": false,
+	#"home_event5_1": false,
 	#"ending_event_dream": false,
 	#"ending_event_nightmare": false,
 	#"ending_event_lucid":false}
 
-
 var DEFAULT_FLAGS := {
 	"boyfriend_talk_index": 0,
 	"lovemeterstage": 0,
-	"home_stage": 2,
+	"home_stage": 1,  #home state is divided by stages to progress
 	"bf_dialogue_available": false,
 	"home_event1_1": false,
 	"home_event1_2": true, #setting it to true first to lock it until requirements are met 
 	"home_event1_3": true, #notice how subsequential events in the same area are locked
-	"home_event2": false,
-	"home_event3": false,
+	"home_event2_1": false,
+	"home_event2_2": false,
+	"home_event3_1": false,
+	"home_event3_2": false,
+	"home_event4_1": false,
+	"home_event5_1": false,
+	"lovemeter_event1": false,
+	"lovemeter_event2": false,
+	"lovemeter_event3": false,
+	"lovemeter_event4": false,
+	"lovemeter_event5": false,
+	"intro_wheat_fields": false,
+	"intro_prairies": false,
+	"intro_cabin": false,
+	"picked_phone": false,
+	"saw_chase": false,
+	"after_chase": false,
+	"current_pos_maze": var_to_str(Vector2i(2,4)),
 	"ending_event_dream": false,
 	"ending_event_nightmare": false,
 	"ending_event_lucid":false}

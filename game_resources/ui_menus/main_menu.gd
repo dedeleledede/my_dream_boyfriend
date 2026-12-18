@@ -8,6 +8,7 @@ var mute_focus_sound := true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	AudioManager.fade_in(AudioManager.Music_By_your_side)
 	new_game.grab_focus()
 	mute_focus_sound = false
 	pass # Replace with function body.
@@ -31,9 +32,9 @@ func show_menu() -> void:
 #----------- button presses
 
 func _on_new_game_pressed() -> void:
-	#btw this is only valid cuz the player can't go back to main menu ingame
-	#pls replace this with the reset function if you change that
+	SaveManager.new_game()
 	
+	AudioManager.fade_out(AudioManager.Music_By_your_side, 2)
 	var tree := get_tree()
 	TransitionManager.fade_out()
 	AudioManager.UI_new_game.play()

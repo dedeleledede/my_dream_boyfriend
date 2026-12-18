@@ -1,9 +1,12 @@
 [gd_scene format=4 uid="uid://e1ie5fdjx0i2"]
 
+[ext_resource type="Script" uid="uid://cmfqqwtjciago" path="res://area_3/train.gd" id="1_a1eh2"]
 [ext_resource type="Texture2D" uid="uid://c7qebu6cbs5tq" path="res://area_3/area3_tileset.png" id="1_uqifs"]
 [ext_resource type="Texture2D" uid="uid://c3px47q6npxpt" path="res://area_3/area3_furniture.png" id="2_8qyg7"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_cnfo0"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_kd4pq"]
+[ext_resource type="FontFile" uid="uid://rql3usnjwjvy" path="res://game_resources/font/PixelifySans-Bold.ttf" id="5_bi5do"]
+[ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="5_x43fs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2yaee"]
 texture = ExtResource("1_uqifs")
@@ -85,7 +88,11 @@ tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_x43fs")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1eh2"]
+size = Vector2(322, 122)
+
 [node name="Area31" type="Node2D" unique_id=2136565221]
+script = ExtResource("1_a1eh2")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1720946095]
 
@@ -98,6 +105,18 @@ script = ExtResource("2_cnfo0")
 tile_map_data = PackedByteArray("AAD4//v/AAAMAAEAAADq//v/AAAMAAEAAAAKAPv/AAAMAAEAAAAXAPv/AAAMAAEAAAD8//v/AAANAAEAAAAFAPv/AAANAAEAAADv//v/AAANAAEAAADm//v/AAANAAEAAAATAPv/AAANAAEAAAA=")
 tile_set = SubResource("TileSet_iivr6")
 
+[node name="TimerHUD" type="CanvasLayer" parent="." unique_id=1418375373]
+visible = false
+
+[node name="TimerLabel" type="Label" parent="TimerHUD" unique_id=1869583948]
+anchors_preset = -1
+anchor_right = 0.041992188
+anchor_bottom = 0.022460938
+theme_override_fonts/font = ExtResource("5_bi5do")
+theme_override_font_sizes/font_size = 32
+text = "timer"
+metadata/_edit_use_anchors_ = true
+
 [node name="Ysort" type="Node2D" parent="." unique_id=25852875]
 y_sort_enabled = true
 
@@ -107,3 +126,71 @@ tile_map_data = PackedByteArray("AAADAAAAAAAAAAMAAAAMAAAAAAAAAAMAAAAVAAAAAAAAAAM
 tile_set = SubResource("TileSet_jso0p")
 
 [node name="Player" parent="Ysort" unique_id=1530642053 instance=ExtResource("2_kd4pq")]
+position = Vector2(-3196, -184)
+
+[node name="InteractDoor1" parent="." unique_id=1871968309 instance=ExtResource("5_x43fs")]
+position = Vector2(-2426, -450)
+id = "1"
+destroy_after_use = false
+
+[node name="CollisionShape2D" parent="InteractDoor1" index="0" unique_id=1801581055]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_a1eh2")
+
+[node name="InteractDoor2" parent="." unique_id=402306185 instance=ExtResource("5_x43fs")]
+position = Vector2(-1269, -450)
+id = "2"
+destroy_after_use = false
+
+[node name="CollisionShape2D" parent="InteractDoor2" index="0" unique_id=1801581055]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_a1eh2")
+
+[node name="InteractDoor3" parent="." unique_id=597400103 instance=ExtResource("5_x43fs")]
+position = Vector2(-128, -450)
+id = "3"
+destroy_after_use = false
+
+[node name="CollisionShape2D" parent="InteractDoor3" index="0" unique_id=1801581055]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_a1eh2")
+
+[node name="InteractDoor4" parent="." unique_id=85915988 instance=ExtResource("5_x43fs")]
+position = Vector2(1028, -450)
+id = "4"
+destroy_after_use = false
+
+[node name="CollisionShape2D" parent="InteractDoor4" index="0" unique_id=1801581055]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_a1eh2")
+
+[node name="InteractDoor5" parent="." unique_id=933114444 instance=ExtResource("5_x43fs")]
+position = Vector2(2178, -450)
+id = "5"
+destroy_after_use = false
+
+[node name="CollisionShape2D" parent="InteractDoor5" index="0" unique_id=1801581055]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_a1eh2")
+
+[node name="InteractDoor6" parent="." unique_id=1273862758 instance=ExtResource("5_x43fs")]
+position = Vector2(3331, -450)
+id = "6"
+destroy_after_use = false
+
+[node name="CollisionShape2D" parent="InteractDoor6" index="0" unique_id=1801581055]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_a1eh2")
+
+[node name="Timer" type="Timer" parent="." unique_id=1157290326]
+wait_time = 60.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="InteractDoor1"]
+[editable path="InteractDoor2"]
+[editable path="InteractDoor3"]
+[editable path="InteractDoor4"]
+[editable path="InteractDoor5"]
+[editable path="InteractDoor6"]

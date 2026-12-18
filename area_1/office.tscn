@@ -1,9 +1,11 @@
 [gd_scene format=4 uid="uid://7r51ur1jbraf"]
 
+[ext_resource type="Script" uid="uid://c53qa5dkgb2hr" path="res://area_1/office.gd" id="1_c478l"]
 [ext_resource type="Texture2D" uid="uid://dn7d4gyaierbm" path="res://area_1/area1_tileset.png" id="1_d5dig"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_3g5jq"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_uj5h1"]
 [ext_resource type="Texture2D" uid="uid://bt8uge7xt53n5" path="res://area_1/area15_furniture.png" id="3_34sbv"]
+[ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="5_l8rxc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c2gy1"]
 texture = ExtResource("1_d5dig")
@@ -103,6 +105,7 @@ fill_from = Vector2(0.52136755, 0.51282054)
 fill_to = Vector2(0.8333333, 0.12820514)
 
 [node name="Area13" type="Node2D" unique_id=1800134738]
+script = ExtResource("1_c478l")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=27819912]
 
@@ -133,3 +136,12 @@ color = Color(0.325335, 0.26981834, 0.45188498, 1)
 position = Vector2(248, -1162)
 scale = Vector2(4.875, 4.8750005)
 texture = SubResource("GradientTexture2D_d1eef")
+
+[node name="InteractSpot" parent="." unique_id=1871968309 instance=ExtResource("5_l8rxc")]
+position = Vector2(254, -1054)
+id = "take_note"
+
+[node name="InteractSpot2" parent="." unique_id=374368231 instance=ExtResource("5_l8rxc")]
+position = Vector2(-2, -2348)
+id = "exit"
+destroy_after_use = false

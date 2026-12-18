@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="6_q52qh"]
 [ext_resource type="Texture2D" uid="uid://brv0v7yp73ba1" path="res://area_0/bedbf.png" id="7_nob53"]
 [ext_resource type="Texture2D" uid="uid://cwi4cfr12yxo6" path="res://area_0/bedboth.png" id="8_kl5hp"]
+[ext_resource type="Texture2D" uid="uid://dsphgsc5m5i2j" path="res://area_0/bedmc.png" id="10_01g2t"]
+[ext_resource type="PackedScene" uid="uid://dvjvkw31bd0gv" path="res://NPC/boyfriend.tscn" id="11_5wjax"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8jqk"]
 resource_name = "tile0"
@@ -161,7 +163,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(353, 90)]
+"values": [Vector2(662, 201)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -199,9 +201,45 @@ tracks/4/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BedWMC:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Boyfriend:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Boyfriend:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-682, -98)]
+}
 
 [sub_resource type="Animation" id="Animation_nob53"]
-resource_name = "cutscene_home_event3a"
+resource_name = "cutscene_home_event1d"
 length = 3.7666667
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -310,11 +348,236 @@ tracks/6/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_prx2o"]
+resource_name = "cutscene_home_event2b"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BedWB:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.4, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(18, -91)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("NightModule:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5333333, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.19999999, 1.4666667, 2.5, 2.9000003),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BedWMC:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.4, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Boyfriend:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Boyfriend")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.5, 1.5, 2.5, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": ["walk_right"],
+"method": &"play_anim"
+}, {
+"args": ["walk_left"],
+"method": &"play_anim"
+}, {
+"args": ["to_idle"],
+"method": &"play_anim"
+}, {
+"args": ["walk_left"],
+"method": &"play_anim"
+}]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Boyfriend:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2.5, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(292, -84), Vector2(292, -84), Vector2(684, -84), Vector2(281, -84), Vector2(182, -84)]
+}
+
+[sub_resource type="Animation" id="Animation_01g2t"]
+resource_name = "cutscene_home_event4"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(18, -91), Vector2(223, -91), Vector2(341, -91)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NightModule:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BedWMC:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.29999995),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Player")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["walk_right"],
+"method": &"play_anim"
+}, {
+"args": ["idle_right"],
+"method": &"play_anim"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kl5hp"]
 _data = {
 &"RESET": SubResource("Animation_kl5hp"),
-&"cutscene_home_event3a": SubResource("Animation_nob53")
+&"cutscene_home_event1d": SubResource("Animation_nob53"),
+&"cutscene_home_event2b": SubResource("Animation_prx2o"),
+&"cutscene_home_event4": SubResource("Animation_01g2t")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01g2t"]
+size = Vector2(240, 179)
 
 [node name="Area02" type="Node2D" unique_id=1611793265]
 script = ExtResource("1_1awg3")
@@ -335,7 +598,7 @@ tile_map_data = PackedByteArray("AAAWAPv/AAADAA0AAAAAAAAAAAAGAAwAAAD///7/AAAFAAo
 tile_set = SubResource("TileSet_m4x2o")
 
 [node name="Player" parent="." unique_id=1530642053 instance=ExtResource("3_m4x2o")]
-position = Vector2(353, 90)
+position = Vector2(662, 201)
 
 [node name="Travel" parent="." unique_id=1917196863 instance=ExtResource("4_w5tow")]
 position = Vector2(783, 255)
@@ -374,4 +637,26 @@ texture = ExtResource("8_kl5hp")
 [node name="CutscenePlayer" type="AnimationPlayer" parent="." unique_id=2106009528]
 libraries/ = SubResource("AnimationLibrary_kl5hp")
 
+[node name="BedWMC" type="TextureRect" parent="." unique_id=1619241505]
+visible = false
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+texture = ExtResource("10_01g2t")
+
+[node name="Boyfriend" parent="." unique_id=965281321 instance=ExtResource("11_5wjax")]
+visible = false
+position = Vector2(-682, -98)
+
+[node name="ToBed" parent="." unique_id=1814402434 instance=ExtResource("6_q52qh")]
+position = Vector2(168, 6)
+id = "interact_bed_awake"
+enabled = false
+
+[node name="CollisionShape2D" parent="ToBed" index="0" unique_id=1801581055]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_01g2t")
+
 [editable path="Travel"]
+[editable path="ToBed"]

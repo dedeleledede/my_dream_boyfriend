@@ -1,0 +1,12 @@
+"look down at your hands"
+[background arg="res://game_resources/cgs/hands.png" fade="1.0"]
+...
+mc: My hands are so... blurry...
+[clear time="1.0" text="false" portraits="false" music="false" positions="false" style="false"]
+join mc (Thinking) left
+
+mc: Oh, I see it now.
+mc: I'm dreaming.
+
+mc (Neutral): Hmmm
+mc: Oh, there's a piece of paper here.

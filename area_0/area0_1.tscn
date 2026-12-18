@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://dvjvkw31bd0gv" path="res://NPC/boyfriend.tscn" id="5_6v2ak"]
 [ext_resource type="Texture2D" uid="uid://c3ka2xrvo8iyh" path="res://area_0/tableset.png" id="7_1mex5"]
 [ext_resource type="PackedScene" uid="uid://decpi314ufy2y" path="res://interaction/interact_spot.tscn" id="8_hwma6"]
+[ext_resource type="Texture2D" uid="uid://bwwbma0vwnibi" path="res://area_0/tableset_2.png" id="9_x001i"]
+[ext_resource type="Texture2D" uid="uid://c35biuq3fmo47" path="res://area_0/tableset_2b.png" id="10_ajdm0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ngr50"]
 resource_name = "tile0"
@@ -132,6 +134,10 @@ texture_region_size = Vector2i(128, 128)
 3:5/0 = 0
 3:5/0/texture_origin = Vector2i(0, 128)
 3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.799999, -192, 64, -192, 64, 64, -12.799999, 64)
+0:1/size_in_atlas = Vector2i(3, 2)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, 64)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-115.2, -64, 115.2, -64, 166.40001, 12.800003, -166.4, 12.800003)
 
 [sub_resource type="TileSet" id="TileSet_jso0p"]
 tile_size = Vector2i(128, 128)
@@ -206,6 +212,30 @@ tracks/5/path = NodePath("TableSet:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TableSet2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TableSet2b:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -351,7 +381,7 @@ tracks/2/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_svag2"]
-resource_name = "cutscene_home_event2a"
+resource_name = "cutscene_home_event1c"
 length = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -428,18 +458,336 @@ tracks/5/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_6iisu"]
+resource_name = "cutscene_home_event2a"
+length = 4.2
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.2, 4.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("YSort/Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.61557233, 0.05632828),
+"update": 0,
+"values": [Vector2(150, 200), Vector2(350, 200)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("YSort/Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["walk_right"],
+"method": &"play_anim"
+}, {
+"args": ["idle_right"],
+"method": &"play_anim"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("YSort/Boyfriend:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.1166663, 2.6166663, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1040, 40), Vector2(1040, 40), Vector2(1040, 200), Vector2(500, 200)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("YSort/Boyfriend")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.4166665, 2.1166663, 2.6166663, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": ["idle_up"],
+"method": &"play_anim"
+}, {
+"args": ["idle_down"],
+"method": &"play_anim"
+}, {
+"args": ["walk_down"],
+"method": &"play_anim"
+}, {
+"args": ["walk_left"],
+"method": &"play_anim"
+}, {
+"args": ["idle_left"],
+"method": &"play_anim"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_spkty"]
+resource_name = "cutscene_home_event3a"
+length = 4.2
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.2, 4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("YSort/Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.61557233, 0.05632828),
+"update": 0,
+"values": [Vector2(150, 200), Vector2(350, 200)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("YSort/Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["walk_right"],
+"method": &"play_anim"
+}, {
+"args": ["idle_right"],
+"method": &"play_anim"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("YSort/Boyfriend:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.1166663, 2.6166663, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1040, 40), Vector2(1040, 40), Vector2(1040, 200), Vector2(500, 200)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("YSort/Boyfriend")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.4166665, 2.1166663, 2.6166663, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": ["idle_up"],
+"method": &"play_anim"
+}, {
+"args": ["idle_down"],
+"method": &"play_anim"
+}, {
+"args": ["walk_down"],
+"method": &"play_anim"
+}, {
+"args": ["walk_left"],
+"method": &"play_anim"
+}, {
+"args": ["idle_left"],
+"method": &"play_anim"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_esdyk"]
+resource_name = "cutscene_home_event3b"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666708, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("YSort/Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0666666, 0.19999981, 0.5, 0.5999999, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(350, 200), Vector2(819, 400), Vector2(819, 400), Vector2(587, 400), Vector2(587, 400), Vector2(587, 1135)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("YSort/Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.20000029, 0.5, 0.5999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": ["idle_left"],
+"method": &"play_anim"
+}, {
+"args": ["walk_left"],
+"method": &"play_anim"
+}, {
+"args": ["idle_down"],
+"method": &"play_anim"
+}, {
+"args": ["walk_down"],
+"method": &"play_anim"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("YSort/Boyfriend:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(500, 200)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("YSort/Boyfriend")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("YSort/Player:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0666666, 0.19999981),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("YSort/Boyfriend:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0666666),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TableSet2:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0666666, 0.19999981),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("TableSet2b:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0333333, 0.19999981),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1mex5"]
 _data = {
 &"RESET": SubResource("Animation_1mex5"),
 &"cutscene_home_event1a": SubResource("Animation_x1h4b"),
 &"cutscene_home_event1b": SubResource("Animation_hwma6"),
-&"cutscene_home_event2a": SubResource("Animation_svag2")
+&"cutscene_home_event1c": SubResource("Animation_svag2"),
+&"cutscene_home_event2a": SubResource("Animation_6iisu"),
+&"cutscene_home_event3a": SubResource("Animation_spkty"),
+&"cutscene_home_event3b": SubResource("Animation_esdyk")
 }
 
 [sub_resource type="Gradient" id="Gradient_svag2"]
+colors = PackedColorArray(0, 0, 0, 1, 0.9214225, 0.29732698, 0.42147174, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jso0p"]
 gradient = SubResource("Gradient_svag2")
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_3ia4o"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_01g2t"]
+gradient = SubResource("Gradient_3ia4o")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+metadata/_snap_enabled = true
 
 [node name="Area01" type="Node2D" unique_id=1226408319]
 script = ExtResource("1_x1h4b")
@@ -461,6 +809,12 @@ y_sort_enabled = true
 [node name="FurnitureLayer" type="TileMapLayer" parent="YSort" unique_id=67085860]
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAWAPv/AAADAA0AAAAIAAAAAAACAAoAAAAJAAIAAAAEAAwAAAAGAAAAAAAAAAkAAAAIAP7/AAACAAkAAAAHAP3/AAAAAAgAAAAHAAsAAAAAAAcAAAAHAAcAAAAAAAMAAAAJAAcAAAADAAMAAAAJAAoAAAADAAUAAAAHAAkAAAAAAAUAAAAGAAUAAAAAAAwAAAA=")
+tile_set = SubResource("TileSet_jso0p")
+
+[node name="BFCouch" type="TileMapLayer" parent="YSort" unique_id=135145572]
+visible = false
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAWAPv/AAADAA0AAAAHAAcAAAAAAAEAAAA=")
 tile_set = SubResource("TileSet_jso0p")
 
 [node name="Boyfriend" parent="YSort" unique_id=965281321 instance=ExtResource("5_6v2ak")]
@@ -491,6 +845,22 @@ offset_right = 1024.0
 offset_bottom = 768.0
 texture = ExtResource("7_1mex5")
 
+[node name="TableSet2" type="TextureRect" parent="." unique_id=1627349313]
+visible = false
+offset_left = 640.0
+offset_top = 256.0
+offset_right = 1024.0
+offset_bottom = 768.0
+texture = ExtResource("9_x001i")
+
+[node name="TableSet2b" type="TextureRect" parent="." unique_id=911679553]
+visible = false
+offset_left = 640.0
+offset_top = 256.0
+offset_right = 1024.0
+offset_bottom = 768.0
+texture = ExtResource("10_ajdm0")
+
 [node name="InteractBalcony" parent="." unique_id=1871968309 instance=ExtResource("8_hwma6")]
 position = Vector2(1311, 768)
 id = "balcony_try"
@@ -503,15 +873,33 @@ id = "book_inspect"
 position = Vector2(1231, 1280)
 id = "bookshelf_inspect"
 
-[node name="Ending3" type="Node2D" parent="." unique_id=2100886390]
+[node name="NightModule" type="CanvasModulate" parent="." unique_id=1500088418]
 visible = false
-
-[node name="NightModule" type="CanvasModulate" parent="Ending3" unique_id=1500088418]
 color = Color(0.325335, 0.26981834, 0.45188498, 1)
 
-[node name="PointLight2D" type="PointLight2D" parent="Ending3" unique_id=1511412039]
+[node name="ExitLight" type="PointLight2D" parent="." unique_id=1511412039]
+visible = false
 position = Vector2(1232, 767.5)
 scale = Vector2(2.4374998, 3.2656252)
 texture = SubResource("GradientTexture2D_jso0p")
 
+[node name="TVLight" type="PointLight2D" parent="." unique_id=1658137625]
+visible = false
+position = Vector2(963.00006, 1355)
+scale = Vector2(3.265625, 3.2656252)
+texture = SubResource("GradientTexture2D_01g2t")
+
+[node name="InteractBFCouch" parent="." unique_id=2042047264 instance=ExtResource("8_hwma6")]
+visible = false
+position = Vector2(1022, 922)
+id = "interact_bf_couch"
+enabled = false
+
+[node name="InteractBalcony2" parent="." unique_id=632409066 instance=ExtResource("8_hwma6")]
+visible = false
+position = Vector2(1311, 768)
+id = "go_outside"
+enabled = false
+
+[editable path="YSort/Boyfriend"]
 [editable path="Travel"]

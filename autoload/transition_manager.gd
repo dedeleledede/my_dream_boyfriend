@@ -34,5 +34,14 @@ func fade_in() -> void:
 	animation_player.play("fade_from_black_slow")
 	await animation_player.animation_finished
 	
+#dream transition
+func fade_to_awake() -> void:
+	animation_player.play("fade_in_from_dream")
+	await animation_player.animation_finished
+
+func fade_to_awake_end() -> void:
+	animation_player.play("fade_out_from_dream")
+	await animation_player.animation_finished
+	
 func report_midpoint() -> void:
 	transition_in_complete.emit()

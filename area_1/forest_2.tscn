@@ -1,9 +1,13 @@
 [gd_scene format=4 uid="uid://d21n0p0ivwvul"]
 
+[ext_resource type="Script" uid="uid://ok8i8j06ytu0" path="res://area_1/forest_2.gd" id="1_bae8e"]
 [ext_resource type="Texture2D" uid="uid://dn7d4gyaierbm" path="res://area_1/area1_tileset.png" id="1_v432x"]
 [ext_resource type="PackedScene" uid="uid://dl4ftcxqxinig" path="res://player/player.tscn" id="2_803ee"]
 [ext_resource type="Script" uid="uid://bs3rlxjn26ywn" path="res://autoload/footstep_tilemap.gd" id="2_bfju7"]
 [ext_resource type="Texture2D" uid="uid://bt8uge7xt53n5" path="res://area_1/area15_furniture.png" id="2_vqijn"]
+[ext_resource type="PackedScene" uid="uid://crg1l6cs100i0" path="res://interaction/travel.tscn" id="5_bfju7"]
+[ext_resource type="PackedScene" uid="uid://dvjvkw31bd0gv" path="res://NPC/boyfriend.tscn" id="6_edhjf"]
+[ext_resource type="PackedScene" uid="uid://bmfmhl3adu0ka" path="res://interaction/detection_spot.tscn" id="6_ta5ow"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bfju7"]
 texture = ExtResource("1_v432x")
@@ -103,7 +107,132 @@ tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_mf21j")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta5ow"]
+size = Vector2(2296, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bae8e"]
+size = Vector2(2286, 214)
+
+[sub_resource type="Animation" id="Animation_edhjf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ysort/Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-18, -1683)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ysort/Boyfriend:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(124, -3782)]
+}
+
+[sub_resource type="Animation" id="Animation_mf21j"]
+resource_name = "lovemeter_1"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ysort/Boyfriend:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(124, -3782), Vector2(124, -3481)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ysort/Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.2083334, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(128, -3171), Vector2(128, -3482), Vector2(128, -3482), Vector2(299, -3482)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ysort/Boyfriend")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 1.5000001),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["walk_down"],
+"method": &"play_anim"
+}, {
+"args": ["idle_right"],
+"method": &"play_anim"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ysort/Player")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 1.2083334, 1.5000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": ["walk_up"],
+"method": &"play_anim"
+}, {
+"args": ["idle_up"],
+"method": &"play_anim"
+}, {
+"args": ["walk_left"],
+"method": &"play_anim"
+}, {
+"args": ["idle_left"],
+"method": &"play_anim"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 1.5000001),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"emit_event"
+}, {
+"args": [],
+"method": &"emit_event"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ixfp4"]
+_data = {
+&"RESET": SubResource("Animation_edhjf"),
+&"lovemeter_1": SubResource("Animation_mf21j")
+}
+
 [node name="Area11" type="Node2D" unique_id=70026176]
+script = ExtResource("1_bae8e")
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=1030584900]
 
@@ -126,3 +255,34 @@ tile_set = SubResource("TileSet_ixfp4")
 
 [node name="Player" parent="Ysort" unique_id=1530642053 instance=ExtResource("2_803ee")]
 position = Vector2(-18, -1683)
+
+[node name="Boyfriend" parent="Ysort" unique_id=965281321 instance=ExtResource("6_edhjf")]
+position = Vector2(124, -3782)
+
+[node name="Travel" parent="." unique_id=1917196863 instance=ExtResource("5_bfju7")]
+position = Vector2(3, -4372)
+dest_scene = "uid://cfm1kik644jk2"
+door_id = 1
+target_door_id = 1
+enter_direction = 1
+
+[node name="CollisionShape2D" parent="Travel" index="0" unique_id=434407247]
+position = Vector2(-11, 2807)
+shape = SubResource("RectangleShape2D_ta5ow")
+
+[node name="SpawnPoint" parent="Travel" index="1" unique_id=949411097]
+position = Vector2(92, 2643)
+
+[node name="Detection" parent="." unique_id=1008249876 instance=ExtResource("6_ta5ow")]
+position = Vector2(0, -2916)
+id = "cutscene_trigger_forest"
+destroy_after_use = true
+
+[node name="CollisionShape2D" parent="Detection" index="0" unique_id=434407247]
+shape = SubResource("RectangleShape2D_bae8e")
+
+[node name="CutscenePlayer" type="AnimationPlayer" parent="." unique_id=822768147]
+libraries/ = SubResource("AnimationLibrary_ixfp4")
+
+[editable path="Travel"]
+[editable path="Detection"]

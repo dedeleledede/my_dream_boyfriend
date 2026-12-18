@@ -34,9 +34,10 @@ func _on_slot_chosen(slot_index: int) -> void:
 		Game.close_pause()
 	tree.paused = false
 	
+	AudioManager.fade_out(AudioManager.Music_By_your_side, 2)
+	
 	tree.change_scene_to_file(path)
 	TransitionManager.finish_transition_scene()
-	queue_free()
 
 func refresh_slots() -> void:
 	for s in slot_nodes:

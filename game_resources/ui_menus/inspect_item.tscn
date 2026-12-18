@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://2uerrouc1mvm"]
+
+[ext_resource type="Script" uid="uid://ntjd7wxo5qkh" path="res://game_resources/ui_menus/inspect_item.gd" id="1_dkeha"]
+[ext_resource type="Texture2D" uid="uid://btr1u2djj8qds" path="res://items/note_dirty_inspect.png" id="2_i0ij7"]
+[ext_resource type="Texture2D" uid="uid://tavct1ikvvgi" path="res://ui_resources/dialogueboxc.png" id="3_uih7w"]
+[ext_resource type="FontFile" uid="uid://rql3usnjwjvy" path="res://game_resources/font/PixelifySans-Bold.ttf" id="4_qcjmf"]
+
+[node name="Inspection" type="CanvasLayer" unique_id=874895355]
+script = ExtResource("1_dkeha")
+
+[node name="ItemInspect" type="TextureRect" parent="." unique_id=2086258920]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -512.0
+offset_right = 512.0
+offset_bottom = 512.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_i0ij7")
+
+[node name="TextPanel" type="TextureRect" parent="." unique_id=1710467014]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = -0.005859375
+anchor_top = 0.47485352
+anchor_right = 1.0058594
+anchor_bottom = 0.8249512
+offset_left = -518.0
+offset_top = -4.25
+offset_right = 518.0
+offset_bottom = 354.25
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(1036, 358.5)
+texture = ExtResource("3_uih7w")
+metadata/_edit_use_anchors_ = true
+
+[node name="Content" type="MarginContainer" parent="TextPanel" unique_id=952584030]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -518.0
+offset_top = -189.0
+offset_right = 506.0
+offset_bottom = 160.25
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(504.5, 166.5)
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="InspectText" type="Label" parent="TextPanel/Content" unique_id=1666812875]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(964, 350)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9882353, 1, 0.9764706, 1)
+theme_override_constants/line_spacing = 6
+theme_override_fonts/font = ExtResource("4_qcjmf")
+theme_override_font_sizes/font_size = 28
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur accumsan ipsum quis mi fermentum, id ornare ipsum rhoncus. Integer nisi sem, interdum id hendrerit eget, lobortis a magna."
+horizontal_alignment = 1
+autowrap_mode = 3

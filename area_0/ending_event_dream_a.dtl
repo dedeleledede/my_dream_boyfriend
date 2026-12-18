@@ -1,0 +1,101 @@
+join mc left
+mc: Hey.
+join boyfriend right
+boyfriend (Thinking): Little love?
+boyfriend: Is everything okay?
+boyfriend (Sad): You can't sleep?
+
+mc (Thinking): ...
+mc (Neutral): You should pick a name.
+mc: For yourself.
+
+boyfriend (Thinking): Oh.
+boyfriend: A name...?
+boyfriend: ...Why?
+
+mc: Well humans use names to easily identify each other.
+mc: It's something that goes in your documents and such...
+mc: It's hard to refer to a specific person if you don't have their name.
+
+boyfriend (Sad): I- I never... realized that.
+boyfriend: Is this why... you think I'm odd?
+
+mc: Well... everybody has one you know?
+mc: So it stood out a bit.
+
+boyfriend: I'm sorry...
+boyfriend (Neutral): Little love... What is your name then?
+
+mc: It's Samantha.
+mc: ...Do you want a name too?
+
+boyfriend: Um...
+boyfriend: Can I be 'Sam'?
+
+mc (Thinking): T-That's... my name already...
+mc (Neutral): Well. Yeah. Why not.
+
+mc: ...
+mc: You aren't a human aren't you?
+
+boyfriend: ...
+boyfriend (Sad): No.
+boyfriend (Thinking): ... Do you...
+boyfriend: Do you hate me because of that?
+boyfriend: I've been trying very hard... to become something you can love.
+boyfriend: But even then... a name...
+boyfriend: I can't believe I missed something so simple.
+
+mc: Hate you?
+mc: I'm not sure I ever did hate you.
+mc: But... I do hate that... you aren't honest with me.
+mc: You messed up my memories so I would forget so many moments with you...
+mc: You made me forget all those terrible memories from the past too.
+
+boyfriend (Sad): But, little love...
+boyfriend: Your mind... had such terrible memories.
+boyfriend: How could I stay still when I could take all this pain away?
+boyfriend: And even worse... how could I live knowing I was one of them...?
+boyfriend: Isn't it better this way? To forget all those bad things?
+
+
+mc (Thinking): ...
+mc (Neutral): No, Sam. I don't want to forget all of them.
+mc: It's not that simple.
+
+boyfriend: I just wanted to do the right things for you, little love.
+boyfriend: I wanted to be someone you could love.
+boyfriend: Because I can't imagine being away from you.
+boyfriend: I don't know if you'd understand it but...
+boyfriend: I need you.
+
+mc (Blushing): You're still as c-cheesy as always huh?
+mc (Neutral): Don't go thinking some sweet words will make me less mad.
+mc (Sad): I don't want to forget things...
+mc: And I need you to be more honest with me.
+
+boyfriend: If that is what you wish for...
+boyfriend: I promise you, I won't lie to you.
+boyfriend: And that I will leave your memories untouched.
+
+mc (Neutral): You know... without those memories...
+[clear time="1.0"]
+[background arg="res://game_resources/cgs/ending_dream.png" fade="2.0" wait="true"]
+mc: I wouldn't remember how I met you.
+mc: Or how much.. you mean to me.
+
+boyfriend: L-Little love...!
+boyfriend: ...I never thought about it this way...
+
+mc: ...Will you tell me what you are someday?
+
+boyfriend: ... If you promise me you won't find it gross...
+
+mc: Now i'm worried...
+mc: ...
+mc: Hey, sam.
+[background arg="#0e061cff" fade="2.0" wait="true"]
+
+mc: I love you too.
+
+Ending - Dream.

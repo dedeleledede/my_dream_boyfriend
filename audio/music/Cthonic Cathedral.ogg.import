@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dv01t51s2w757"
+path="res://.godot/imported/Cthonic Cathedral.ogg-5930807d377b8fd2471073655a806373.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/Cthonic Cathedral.ogg"
+dest_files=["res://.godot/imported/Cthonic Cathedral.ogg-5930807d377b8fd2471073655a806373.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
